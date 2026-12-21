@@ -1,0 +1,16 @@
+{
+  "appId": "com.hoahocdehieu.app",
+  "appName": "Hóa học dễ hiểu",
+  "webDir": "www",
+  "backgroundColor": "#0f2a24",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#0f2a24"
+  }
+}

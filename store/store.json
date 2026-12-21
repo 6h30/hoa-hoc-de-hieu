@@ -1,0 +1,20 @@
+{
+  "locale": "vi",
+  "version": "1.0.0",
+  "privacyUrl": "https://6h30.github.io/hoa-hoc-de-hieu/privacy.html",
+  "supportUrl": "https://github.com/6h30/hoa-hoc-de-hieu/issues",
+  "copyright": "2026 Duyen Ho Thi My",
+  "ios": {
+    "subtitle": "24 mô phỏng hóa học THCS",
+    "promo": "",
+    "keywords": "hóa học,THCS,mô phỏng,thí nghiệm,học tập,vô cơ,hữu cơ,pH,chemistry",
+    "description": "Hóa học dễ hiểu giúp thầy cô minh hoạ bài giảng và giúp học sinh tự khám phá các hiện tượng hóa học bằng mô phỏng tương tác. Ứng dụng chạy hoàn toàn ngoại tuyến.\n\n24 bài học chia theo hai phần:\n• Hóa vô cơ: cấu tạo nguyên tử, thang pH và chất chỉ thị, phản ứng trung hòa, dãy hoạt động hóa học của kim loại, tốc độ phản ứng, cân bằng phương trình hóa học, bảng tuần hoàn, liên kết ion và cộng hóa trị, sự điện li, độ tan, điện phân nước, oxit axit và oxit bazơ.\n• Hóa hữu cơ: ankan, phản ứng cháy, liên kết đơn đôi ba, độ rượu, lên men rượu, đồng phân, axit axetic, este hóa, chất béo và xà phòng hóa, glucozơ saccarozơ tinh bột, polime, chưng cất dầu mỏ.\n\nChuyển đổi giữa tiếng Việt và tiếng Anh ngay trong ứng dụng.\n\nMỗi bài có:\n• Mô phỏng chuyển động: kéo thanh trượt hoặc chọn chất để thấy ngay kết quả.\n• Bảng số liệu và phương trình cập nhật theo từng thay đổi.\n• Câu hỏi gợi mở và phần kết luận để thầy cô dẫn dắt bài giảng.\n• Ba ví dụ thực tế gần gũi trong đời sống.\n\nDành cho thầy cô và học sinh THCS (lớp 8 và lớp 9). Chạy tốt trên điện thoại và máy tính bảng.\n\nỨng dụng miễn phí, không quảng cáo, không tài khoản, không thu thập dữ liệu và không xin quyền truy cập nào.",
+    "whatsNew": "",
+    "reviewNotes": "Hello, thank you for reviewing this app.\n\n1. PURPOSE AND AUDIENCE\nInteractive chemistry simulations for Vietnamese middle-school students (grades 8 and 9) and their teachers: change a quantity or pick a substance and see the result at once.\n\n2. HOW TO ACCESS THE MAIN FEATURES\nNo login or sample files. The app opens on the first lesson. Pick one of the two groups (Inorganic, Organic), then a lesson from the list. Use the sliders and menus under the simulation. The globe button switches between Vietnamese and English.\n\n3. EXTERNAL SERVICES\nNone. The app works fully offline: no server, analytics, ads, authentication, payments or AI service. There is no account, user-generated content, permission prompt or paid content.\n\n4. REGULATED INDUSTRY / THIRD-PARTY MATERIAL\nNot a regulated industry and no protected third-party material. The Be Vietnam Pro font is used under the SIL Open Font License.\n\n5. IN-APP PURCHASES\nNone. The app is free.",
+    "primaryCategory": "EDUCATION",
+    "secondaryCategory": "",
+    "ageRating": null,
+    "thirdPartyContent": null
+  },
+  "iap": []
+}

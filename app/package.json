@@ -1,0 +1,15 @@
+{
+  "name": "hoa-hoc-de-hieu-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hóa học dễ hiểu: app Android và iOS bọc các mô phỏng hóa học THCS",
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
