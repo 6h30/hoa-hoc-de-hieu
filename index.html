@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172033">
+<link rel="icon" href="icon-192.png">
+<title>Hóa học dễ hiểu – THCS</title>
+<style>
+@font-face{font-family:'Be Vietnam Pro';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/bvp-400.woff) format('woff')}
+@font-face{font-family:'Be Vietnam Pro';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/bvp-600.woff) format('woff')}
+@font-face{font-family:'Be Vietnam Pro';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/bvp-700.woff) format('woff')}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/bvp-800.woff) format('woff')}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2433;--mute:#5d6b82;--line:#dfe5ee;--acc:#2563eb;
+  --co:#2563eb;--nhiet:#dc4a26;--dien:#0f9d6b;--quang:#8b3fd9}
+*{box-sizing:border-box}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#172033;z-index:50}
+html,body{margin:0;height:100%}
+body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+button,select,input{font-family:inherit}
+h2,h3,.goal,figcaption,.verdict,li,details p,.note,.chal{text-wrap:balance}
+li,details p,.goal,figcaption{text-wrap:pretty}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100%}
+nav{background:#172033;color:#fff;padding:16px 12px;overflow:auto}
+nav h1{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:0 0 2px;line-height:1.15}
+.mtabs,.mrow{display:none}
+.langw{margin:0 8px 12px}
+nav .langw button{display:inline-flex;align-items:center;gap:6px;width:auto;border:1px solid #3a4a6b;background:#243251;color:#dbe4f3;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px}
+nav .langw button:hover{background:#31416a}
+.btn.lng{display:none;align-items:center;gap:6px}
+.brand{display:flex;align-items:center;gap:12px;margin:4px 8px 12px}
+.brand img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.brand .sub{margin:0}
+nav .sub{font-size:13px;color:#9fb0cc;margin:0 8px 14px}
+.grp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:14px 8px 6px;font-weight:700;display:flex;align-items:center;gap:8px}
+.grp i{width:10px;height:10px;border-radius:50%;display:inline-block}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#dbe4f3;font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;cursor:pointer}
+nav button:hover{background:#243251}
+nav button.on{background:#fff;color:#172033;font-weight:600}
+nav button.done::after{content:' ✓';color:#4ade80;font-weight:800}
+nav button.on.done::after{color:#16a34a}
+.prog{font-size:12.5px;color:#9fb0cc;margin:0 8px 10px}
+.prog i{display:block;height:5px;border-radius:9px;background:#243251;margin-top:6px;overflow:hidden}.prog i b{display:block;height:100%;background:#4ade80;width:0;transition:width .4s}
+main{padding:18px 22px 28px;min-width:0}
+.head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.head .t{flex:1;min-width:220px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+h2{margin:0;font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.015em}
+.goal{color:var(--mute);margin:8px 0 0;max-width:62ch;font-size:16.5px}
+.tools{display:flex;gap:8px}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:#9fb0cc}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stage{padding:8px}
+canvas{display:block;width:100%;aspect-ratio:800/460;border-radius:8px;background:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{padding:14px 16px}
+.box h3{margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ctl{margin-bottom:12px}
+.ctl:last-child{margin-bottom:0}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:26px;margin:0}
+select{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row b{font-variant-numeric:tabular-nums;text-align:right}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:8px;background:#eef4ff;font-weight:600;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.below ol{margin:0;padding-left:20px}
+.below li{margin-bottom:6px}
+.hero{margin:0 0 16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 24px rgba(23,32,51,.08)}
+.pic{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:360px;object-fit:cover;object-position:center 45%;background:#eef2f8}
+.chal{display:flex;gap:12px;align-items:baseline;padding:14px 18px;font-size:16.5px;font-weight:600;line-height:1.45}
+.chip{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--acc);padding:4px 10px;border-radius:99px;transform:translateY(-1px)}
+@media(max-width:760px){.pic{aspect-ratio:16/9;max-height:none}.hero{border-radius:14px;margin-bottom:12px}.chal{flex-direction:column;gap:6px;padding:12px 14px;font-size:15.5px}}
+.real{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.real figure{margin:0}
+.real svg{display:block;width:100%;background:#f3f7fc;border-radius:10px;border:1px solid var(--line)}
+.real figcaption{font-size:15px;margin-top:8px;line-height:1.4}
+.real figcaption b{display:block;margin-bottom:2px}
+@media(max-width:760px){.real{grid-template-columns:1fr}}
+details summary{cursor:pointer;font-weight:600;color:var(--acc)}
+details p{margin:10px 0 0}
+:fullscreen nav{display:none}
+:fullscreen .app{grid-template-columns:1fr}
+.seg{display:none}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.pn .btn{flex:1;max-width:340px;padding:12px 14px;font-size:15px;min-height:46px}
+.pn .btn:disabled{opacity:.35;cursor:default}
+#next{margin-left:auto}
+@media(max-width:1000px){.work{grid-template-columns:1fr}.below{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  nav{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 8px;padding:8px 8px 8px 10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;overflow:visible}
+  nav .bt,nav .prog,nav>.grp,nav>button{display:none}
+  .langw{display:none}
+  .btn.lng{display:inline-flex}
+  .brand{margin:0;grid-column:1;grid-row:1}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  .mtabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;grid-column:2;grid-row:1}
+  .mtabs button{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 2px;min-height:40px;border-radius:11px;background:#243251;color:#c9d6ee;font-size:13.5px;font-weight:700;line-height:1.1;border:0;cursor:pointer;width:auto}
+  .mtabs button i{width:8px;height:8px;border-radius:50%;display:block}
+  :lang(en) .mtabs button{font-size:12.5px;gap:4px}
+  .mtabs button{min-width:0}
+  .mtabs button.gon{background:var(--gc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .mtabs button.gon i{background:#fff!important}
+  .mrow{display:flex;gap:6px;overflow-x:auto;grid-column:1/-1;grid-row:2;padding:2px 0 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+  .mrow::-webkit-scrollbar{display:none}
+  .mrow button{flex:none;display:block;width:auto;white-space:nowrap;padding:8px 13px;border-radius:99px;background:#243251;color:#dbe4f3;font-size:14px;min-height:38px}
+  .mrow button.on{background:#fff;color:#172033;font-weight:700}
+  main{padding:12px}
+  h2{font-size:21px}
+  /* khung mô phỏng đứng yên một chỗ ngay dưới thanh chọn bài, phần còn lại cuộn bên dưới */
+  main{display:flex;flex-direction:column;padding-top:0}
+  .work{display:contents}
+  .stage{order:-3;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,56px));z-index:4;margin:0 -12px 12px;border-width:0 0 1px;border-radius:0;box-shadow:0 4px 10px rgba(23,32,51,.10)}
+  .head{order:-2}
+  .side{order:-1;margin-bottom:12px}
+  .pn{order:1}
+  .tools .btn{white-space:nowrap;padding:8px 10px}
+  main:not([data-tab=lab]) .head,main:not([data-tab=lab]) #picbox{display:none!important}
+  input[type=range]{height:38px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;padding:4px;border-radius:11px;background:#eef2f8}
+  .seg button{font:inherit;font-size:14px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:8px;min-height:40px;cursor:pointer}
+  .seg button[aria-selected=true]{background:#fff;color:var(--acc);box-shadow:0 1px 4px rgba(23,32,51,.16)}
+  main:not([data-tab=lab]) .side{display:none}
+  main:not([data-tab=real]) .realc{display:none}
+  main:not([data-tab=qa]) .below{display:none}
+  main .realc,main .below{margin-top:0!important}
+  .ctl label{font-size:16px}
+  .pn .btn{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav id="nav">
+    <div class="brand"><img src="icon-192.png" alt="" width="48" height="48"><div class="bt"><h1 data-t="Hóa học dễ hiểu">Hóa học dễ hiểu</h1><p class="sub" data-t="Mô phỏng tương tác · THCS">Mô phỏng tương tác · THCS</p></div></div>
+    <div class="langw"><button id="lang" type="button"></button></div>
+    <div class="prog" id="prog"></div>
+    <div class="mtabs" id="mtabs" role="tablist"></div>
+    <div class="mrow" id="mrow"></div>
+  </nav>
+  <main>
+    <div class="head">
+      <div class="t">
+        <span class="tag" id="tag"></span>
+        <h2 id="title"></h2>
+        <p class="goal" id="goal"></p>
+      </div>
+      <div class="tools">
+        <button class="btn lng" id="lang2" type="button"></button>
+        <button class="btn" id="pause">⏸ Tạm dừng</button>
+        <button class="btn pri" id="full">⛶ Trình chiếu</button>
+      </div>
+    </div>
+    <div class="hero" id="picbox"><div class="chal"><span class="chip" data-t="Thử thách">Thử thách</span><span id="chal"></span></div></div>
+    <div class="work">
+      <div class="card stage"><canvas id="cv"></canvas><div class="seg" id="seg" role="tablist"><button type="button" role="tab" data-tab="lab">Thí nghiệm</button><button type="button" role="tab" data-tab="real">Thực tế</button><button type="button" role="tab" data-tab="qa">Câu hỏi</button></div></div>
+      <div class="side">
+        <div class="card box"><h3 data-t="Điều chỉnh">Điều chỉnh</h3><div id="ctl"></div></div>
+        <div class="card box"><h3 data-t="Số liệu quan sát">Số liệu quan sát</h3><div id="read"></div></div>
+      </div>
+    </div>
+    <div class="card box realc" style="margin-top:16px"><h3 data-t="Trong thực tế">Trong thực tế</h3><div class="real" id="real"></div></div>
+    <div class="below">
+      <div class="card box"><h3 data-t="Câu hỏi gợi mở">Câu hỏi gợi mở</h3><ol id="qs"></ol></div>
+      <div class="card box"><h3 data-t="Kết luận">Kết luận</h3>
+        <details id="det"><summary data-t="Bấm để hiện kết luận">Bấm để hiện kết luận</summary><p id="concl"></p></details>
+      </div>
+    </div>
+    <div class="pn"><button class="btn" id="prev"></button><button class="btn pri" id="next"></button></div>
+  </main>
+</div>
+<script>
+"use strict";
+let TK=1;const W=800,H=460,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let scale=1;
+const GROUPS={vo:['Hóa vô cơ','#2563eb'],huu:['Hóa hữu cơ','#0f9d6b']};
+let LANG='vi';try{LANG=localStorage.getItem('hhdh-lang')||((navigator.language||'vi').toLowerCase().indexOf('vi')===0?'vi':'en');}catch(e){}
+if(LANG!=='en')LANG='vi';
+const EN={};
+const EX=/*EX*/{"Cam":"Orange","Lam":"Blue","Hóa học dễ hiểu":"Chemistry Made Easy","Mô phỏng tương tác · THCS":"Interactive simulations · Middle school","Thử thách":"Challenge","Điều chỉnh":"Controls","Số liệu quan sát":"Readings","Trong thực tế":"In real life","Câu hỏi gợi mở":"Think about it","Kết luận":"Conclusion","Bấm để hiện kết luận":"Tap to show the conclusion","Tivi":"TV"}/*EXEND*/;
+let EKEYS=[],KA=[],KB=[];const TC=new Map();const LET=/\p{L}/u;
+function buildKeys(){EKEYS=Object.keys(EN).sort((a,b)=>b.length-a.length);KA=EKEYS.map(k=>LET.test(k[0]));KB=EKEYS.map(k=>LET.test(k[k.length-1]));}
+function swap(r,k,v,a,b){let i=r.indexOf(k);if(i<0)return r;let o='',p=0;
+  while(i>=0){const e=i+k.length;
+    if((!a||i===0||!LET.test(r[i-1]))&&(!b||e>=r.length||!LET.test(r[e]))){o+=r.slice(p,i)+v;p=e;i=r.indexOf(k,e);}else i=r.indexOf(k,i+1);}
+  return o+r.slice(p);}
+function tr(s){if(LANG==='vi'||typeof s!=='string'||!s)return s;let r=TC.get(s);if(r!==undefined)return r;
+  r=EX[s];if(r===undefined)r=EN[s];
+  if(r===undefined){r=s;for(let i=0;i<EKEYS.length;i++){const k=EKEYS[i];if(r.indexOf(k)>=0)r=swap(r,k,EN[k],KA[i],KB[i]);}}
+  if(TC.size>4000)TC.clear();TC.set(s,r);return r;}
+const f=(n,d=1)=>{const x=Number(n).toFixed(d);return LANG==='vi'?x.replace('.',','):x;};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const row=(a,b)=>`<div class="row"><span>${tr(a)}</span><b>${tr(b)}</b></div>`;
+const verdict=t=>`<div class="verdict">${tr(t)}</div>`;
+const note=t=>`<div class="note">${tr(t)}</div>`;
+
+/* ---------- vẽ cơ bản ---------- */
+function line(x1,y1,x2,y2,col='#1c2433',w=2,dash){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function txt(s,x,y,o={}){s=tr(s);ctx.save();ctx.font=(o.bold?'600 ':'')+((o.size||15)*TK)+'px "Be Vietnam Pro","Segoe UI",system-ui,Arial';ctx.fillStyle=o.col||'#1c2433';ctx.textAlign=o.align||'center';ctx.textBaseline=o.base||'middle';ctx.fillText(s,x,y);ctx.restore();}
+function head(x,y,ang,col,s=10){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-s,-s*.45);ctx.lineTo(-s,s*.45);ctx.closePath();ctx.fill();ctx.restore();}
+function arrow(x1,y1,x2,y2,col,w=3){if(Math.hypot(x2-x1,y2-y1)<2)return;line(x1,y1,x2,y2,col,w);head(x2,y2,Math.atan2(y2-y1,x2-x1),col,11);}
+function flow(p,off,sp,col){let L=0;const seg=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push([a,b,l]);L+=l;}
+  const n=Math.round(L/sp);sp=L/n;ctx.fillStyle=col;
+  for(let k=0;k<n;k++){let d=(((off%L)+L)%L+k*sp)%L;for(const [a,b,l] of seg){if(d<=l){ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l,4,0,7);ctx.fill();break;}d-=l;}}}
+function poly(p,col,w=3){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.stroke();ctx.restore();}
+function battery(x,y,U){ctx.fillStyle='#fff';ctx.fillRect(x-20,y-9,40,18);line(x-18,y-7,x+18,y-7,'#1c2433',3);line(x-9,y+7,x+9,y+7,'#1c2433',6);
+  txt('+',x-30,y-9,{bold:1,size:18,col:'#dc2626'});txt('−',x-30,y+9,{bold:1,size:18,col:'#2563eb'});txt('U = '+f(U,1)+' V',x-14,y+38,{size:14,bold:1,align:'center'});}
+function bulb(x,y,P,name){const a=clamp(P/10,0,1);ctx.save();
+  if(a>0.02){const g=ctx.createRadialGradient(x,y,5,x,y,30+a*40);g.addColorStop(0,`rgba(255,200,40,${.25+a*.6})`);g.addColorStop(1,'rgba(255,200,40,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,30+a*40,0,7);ctx.fill();}
+  ctx.fillStyle=`rgb(255,${Math.round(255-a*45)},${Math.round(255-a*200)})`;ctx.strokeStyle='#1c2433';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x-17,y-17);ctx.lineTo(x+17,y+17);ctx.moveTo(x+17,y-17);ctx.lineTo(x-17,y+17);ctx.stroke();ctx.restore();
+  if(name)txt(name,x,y-40,{bold:1});}
+function axes(x0,y0,x1,y1,xl,yl){arrow(x0,y0,x1+18,y0,'#1c2433',2);arrow(x0,y0,x0,y1-18,'#1c2433',2);txt(xl,x1+18,y0+32,{size:14,align:'right'});txt(yl,x0+8,y1-26,{size:14,align:'left'});}
+
+/* ---------- các bài học ---------- */
+const T=(a,b)=>{EN[a]=b;return a;};
+const SUBN=n=>String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+const MUTE='#5d6b82';
+function atomDot(x,y,sym,r,col){ctx.save();ctx.fillStyle=col||({C:'#475569',H:'#ffffff',O:'#ef4444',N:'#3b82f6',Cl:'#22c55e',Na:'#a855f7',Al:'#94a3b8',Fe:'#b45309',Br:'#b91c1c'}[sym]||'#94a3b8');ctx.strokeStyle='#1c2433';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();ctx.restore();
+  if(sym&&r>=9)txt(sym,x,y+1,{size:r*.8,bold:1,col:sym==='H'?'#1c2433':'#fff'});}
+function beaker(x,y,w,h,fill,lvl){const ly=y+h*(1-lvl);ctx.save();ctx.fillStyle=fill;ctx.fillRect(x+1,ly,w-2,y+h-ly-1);ctx.strokeStyle='#1c2433';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x-8,y-6);ctx.lineTo(x,y);ctx.lineTo(x,y+h);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w,y);ctx.lineTo(x+w+8,y-6);ctx.stroke();ctx.restore();}
+function bub(x,y,r){ctx.save();ctx.strokeStyle='rgba(30,60,100,.55)';ctx.fillStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();ctx.restore();}
+const sv=inner=>`<svg viewBox="0 0 160 100" role="img"><g fill="none" stroke="#1c2433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+const tx=(x,y,s,sz=9,c='#1c2433')=>`<text x="${x}" y="${y}" font-size="${sz}" font-family="Segoe UI,Arial" font-weight="600" text-anchor="middle" fill="${c}" stroke="none">${s}</text>`;
+
+const EL=[['H','Hiđro','Hydrogen'],['He','Heli','Helium'],['Li','Liti','Lithium'],['Be','Beri','Beryllium'],['B','Bo','Boron'],['C','Cacbon','Carbon'],['N','Nitơ','Nitrogen'],['O','Oxi','Oxygen'],['F','Flo','Fluorine'],['Ne','Neon','Neon'],['Na','Natri','Sodium'],['Mg','Magie','Magnesium'],['Al','Nhôm','Aluminium'],['Si','Silic','Silicon'],['P','Photpho','Phosphorus'],['S','Lưu huỳnh','Sulfur'],['Cl','Clo','Chlorine'],['Ar','Agon','Argon']];
+EL.forEach(e=>T(e[1],e[2]));
+const shells=e=>{const o=[];let r=e;for(const k of[2,8,8,2]){const t=Math.min(r,k);if(t>0)o.push(t);r-=t;if(r<=0)break;}return o;};
+
+const PHC=(ind,pH)=>{const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*clamp(t,0,1)));
+  if(ind===0)return pH<6?[225,40,60]:pH<7?mix([225,40,60],[150,70,190],pH-6):pH<8?mix([150,70,190],[70,90,220],pH-7):[70,90,220];
+  if(ind===1)return pH<8.2?[205,230,248]:mix([205,230,248],[225,40,140],(pH-8.2)/1.8);
+  return pH<3.1?[220,50,50]:pH<3.75?mix([220,50,50],[245,125,30],(pH-3.1)/.65):pH<4.4?mix([245,125,30],[250,205,40],(pH-3.75)/.65):[250,205,40];};
+const SUBST=[[0.5,'Axit dạ dày','Stomach acid'],[2.5,'Nước chanh','Lemon juice'],[4.5,'Cà chua','Tomato'],[7,'Nước tinh khiết','Pure water'],[8.3,'Nước biển','Sea water'],[10.5,'Xà phòng','Soap'],[12.5,'Nước vôi trong','Limewater'],[13.5,'Thuốc thông cống','Drain cleaner']];
+SUBST.forEach(x=>T(x[1],x[2]));
+const NEUT=(Ca,Vb)=>{const nH=Ca*25,nO=.1*Vb,Vt=25+Vb;if(Math.abs(nH-nO)<1e-9)return 7;return nH>nO?-Math.log10((nH-nO)/Vt):14+Math.log10((nO-nH)/Vt);};
+
+const MET=[['Mg','Magie','Magnesium','#cbd5e1'],['Zn','Kẽm','Zinc','#94a3b8'],['Fe','Sắt','Iron','#6b7280'],['Cu','Đồng','Copper','#b4693a'],['Ag','Bạc','Silver','#e5e7eb']];
+MET.forEach(x=>T(x[1],x[2]));
+const MPOS=[0,1,2,4,5],SOLPOS=[3,4,5,1];
+const SOLN=[['Axit HCl loãng','Dilute HCl acid'],['Dung dịch CuSO₄','CuSO₄ solution'],['Dung dịch AgNO₃','AgNO₃ solution'],['Dung dịch ZnSO₄','ZnSO₄ solution']];
+SOLN.forEach(x=>T(x[0],x[1]));
+const SERIES=['Mg','Zn','Fe','H','Cu','Ag'];
+const metalEq=(m,so)=>{const M=MET[m][0];if(so===0)return M+' + 2HCl → '+M+'Cl₂ + H₂↑';if(so===1)return M+' + CuSO₄ → '+M+'SO₄ + Cu';if(so===2)return M+' + 2AgNO₃ → '+M+'(NO₃)₂ + 2Ag';return M+' + ZnSO₄ → '+M+'SO₄ + Zn';};
+
+const RX=[
+ {n:'Al + HCl → AlCl₃ + H₂',sp:[['Al',{Al:1}],['HCl',{H:1,Cl:1}],['AlCl₃',{Al:1,Cl:3}],['H₂',{H:2}]]},
+ {n:'CH₄ + O₂ → CO₂ + H₂O',sp:[['CH₄',{C:1,H:4}],['O₂',{O:2}],['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]]},
+ {n:'Na + H₂O → NaOH + H₂',sp:[['Na',{Na:1}],['H₂O',{H:2,O:1}],['NaOH',{Na:1,O:1,H:1}],['H₂',{H:2}]]},
+ {n:'Fe₂O₃ + CO → Fe + CO₂',sp:[['Fe₂O₃',{Fe:2,O:3}],['CO',{C:1,O:1}],['Fe',{Fe:1}],['CO₂',{C:1,O:2}]]}];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+const ANK=[['Metan','Methane',-162],['Etan','Ethane',-89],['Propan','Propane',-42],['Butan','Butane',-0.5],['Pentan','Pentane',36],['Hexan','Hexane',69],['Heptan','Heptane',98],['Octan','Octane',126]];
+ANK.forEach(a=>T(a[0],a[1]));T('Etilen','Ethylene');T('Axetilen','Acetylene');
+T('Quỳ tím','Litmus');T('Phenolphtalein','Phenolphthalein');T('Metyl da cam','Methyl orange');T('Không có','None');T('Có xúc tác','With catalyst');T('AXIT','ACID');T('TRUNG TÍNH','NEUTRAL');T('BAZƠ','BASE');
+T('Mô phỏng tương tác · THCS','Interactive simulations · Middle school');T('Hóa vô cơ','Inorganic');T('Hóa hữu cơ','Organic');
+const FU=[['Metan','CH₄',2,1,2,'CH₄ + 2O₂ → CO₂ + 2H₂O'],['Etilen','C₂H₄',3,2,2,'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O'],['Axetilen','C₂H₂',2.5,2,1,'2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O'],['Etan','C₂H₆',3.5,2,3,'2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O']];
+const FER=s=>{const act=s.T>=50?0:Math.exp(-Math.pow((s.T-32)/11,2)),k=.07*act,conv=1-Math.exp(-k*s.h),cap=64.2;let eth=conv*s.glu*.511,capped=false;if(eth>=cap){eth=cap;capped=true;}
+  const used=eth/.511,Ve=eth/.789;return{act,eth,rem:s.glu-used,co2:used*.489,deg:Ve/(500+Ve)*100,capped};};
+const ISOM=(()=>{const mk=fn=>{const A=[],B=[];fn(A,B);return{A,B};},add=(A,s,x,y)=>{A.push({s,x,y});return A.length-1;},
+  me=(A,B,ci,dir)=>{const c=A[ci];for(const da of[-1.05,0,1.05]){const h=add(A,'H',c.x+Math.cos(dir+da)*40,c.y+Math.sin(dir+da)*40);B.push([ci,h]);}},
+  hh=(A,B,i,dx,dy)=>{const h=add(A,'H',A[i].x+dx,A[i].y+dy);B.push([i,h]);};
+ return[
+  mk((A,B)=>{const c=[-78,-26,26,78].map(x=>add(A,'C',x,0));B.push([c[0],c[1]],[c[1],c[2]],[c[2],c[3]]);me(A,B,c[0],Math.PI);me(A,B,c[3],0);for(const i of[c[1],c[2]]){hh(A,B,i,0,-40);hh(A,B,i,0,40);}}),
+  mk((A,B)=>{const c0=add(A,'C',0,14),c1=add(A,'C',-54,14),c2=add(A,'C',54,14),c3=add(A,'C',0,-40);B.push([c0,c1],[c0,c2],[c0,c3]);hh(A,B,c0,0,38);me(A,B,c1,Math.PI);me(A,B,c2,0);me(A,B,c3,-Math.PI/2);}),
+  mk((A,B)=>{const c1=add(A,'C',-56,0),c2=add(A,'C',0,0),o=add(A,'O',56,0);B.push([c1,c2],[c2,o]);hh(A,B,o,30,-24);me(A,B,c1,Math.PI);hh(A,B,c2,0,-40);hh(A,B,c2,0,40);}),
+  mk((A,B)=>{const c1=add(A,'C',-56,0),o=add(A,'O',0,0),c2=add(A,'C',56,0);B.push([c1,o],[o,c2]);me(A,B,c1,Math.PI);me(A,B,c2,0);})];})();
+const ISOD=[[{n:T('Butan','Butane'),st:'CH₃–CH₂–CH₂–CH₃',bp:-0.5,na:0},{n:T('Isobutan','Isobutane'),st:'(CH₃)₂CH–CH₃',bp:-11.7,na:0}],
+            [{n:T('Rượu etylic (etanol)','Ethyl alcohol (ethanol)'),st:'CH₃–CH₂–OH',bp:78.4,na:1},{n:T('Đimetyl ete','Dimethyl ether'),st:'CH₃–O–CH₃',bp:-24,na:0}]];
+
+const LESSONS=[
+/* 1. Cấu tạo nguyên tử */
+{id:'nguyentu',g:'vo',title:T('Cấu tạo nguyên tử','Atomic Structure'),grade:T('Lớp 8','Grade 8'),
+ goal:T('Thêm bớt proton, neutron, electron để xem nguyên tố, số khối và điện tích thay đổi thế nào.','Add or remove protons, neutrons and electrons to see how the element, mass number and charge change.'),
+ ctl:[{k:'p',label:T('Số proton (Z)','Protons (Z)'),min:1,max:18,step:1,v:6,u:''},
+      {k:'n',label:T('Số neutron','Neutrons'),min:0,max:20,step:1,v:6,u:''},
+      {k:'e',label:T('Số electron','Electrons'),min:0,max:20,step:1,v:6,u:''}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const p=s.p,n=s.n,e=s.e,A=p+n,q=p-e,cx=400,cy=250,el=EL[p-1],R=[62,108,152,192],sh=shells(e);
+  for(let i=0;i<4;i++){ctx.save();ctx.strokeStyle=i<sh.length?'#9fb0cc':'#e2e8f0';ctx.setLineDash([5,6]);ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(cx,cy,R[i],0,7);ctx.stroke();ctx.restore();}
+  for(let i=0;i<A;i++){const r=5.4*Math.sqrt(i+.5),a=i*2.39996,isP=Math.floor((i+1)*p/A)>Math.floor(i*p/A);
+   ctx.fillStyle=isP?'#ef4444':'#94a3b8';ctx.strokeStyle='#1c2433';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5.6,0,7);ctx.fill();ctx.stroke();}
+  sh.forEach((m,k)=>{for(let j=0;j<m;j++){const a=s.t*(1.1-.22*k)*(k%2?-1:1)+j*6.2832/m;ctx.fillStyle='#2563eb';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx+Math.cos(a)*R[k],cy+Math.sin(a)*R[k],7,0,7);ctx.fill();ctx.stroke();}});
+  txt(el[0],100,96,{size:48,bold:1});txt(String(A),52,70,{size:17,bold:1,col:MUTE});txt(String(p),52,106,{size:17,bold:1,col:MUTE});
+  if(q!==0)txt((Math.abs(q)>1?Math.abs(q):'')+(q>0?'+':'−'),152,66,{size:20,bold:1,col:q>0?'#dc2626':'#2563eb'});
+  txt(el[1],100,142,{size:16,col:MUTE});
+  [['#ef4444',T('Proton (+)','Proton (+)')],['#94a3b8',T('Neutron (không mang điện)','Neutron (no charge)')],['#2563eb',T('Electron (−)','Electron (−)')]].forEach((l,i)=>{ctx.fillStyle=l[0];ctx.beginPath();ctx.arc(36,372+i*26,7,0,7);ctx.fill();txt(l[1],52,372+i*26,{size:14,align:'left',col:MUTE});});},
+ read(s){const el=EL[s.p-1],A=s.p+s.n,q=s.p-s.e,sh=shells(s.e);
+  return row(T('Nguyên tố','Element'),el[1]+' ('+el[0]+')')+row(T('Số hiệu nguyên tử Z','Atomic number Z'),s.p)+row(T('Số khối A = p + n','Mass number A = p + n'),A)+
+   row(T('Điện tích','Charge'),q===0?'0':(q>0?'+'+q:'−'+(-q)))+row(T('Electron mỗi lớp','Electrons per shell'),sh.length?sh.join(', '):'0')+
+   verdict(q===0?T('Nguyên tử trung hòa: số proton = số electron','Neutral atom: protons = electrons'):(q>0?T('Ion dương (cation): đã mất bớt electron','Positive ion (cation): lost electrons'):T('Ion âm (anion): đã nhận thêm electron','Negative ion (anion): gained electrons')));},
+ qs:[T('Giữ nguyên 6 proton, thay đổi số neutron. Nguyên tố có đổi không? Số khối đổi thế nào?','Keep 6 protons and change the neutrons. Does the element change? What happens to the mass number?'),T('Với Z = 11 (natri), bớt 1 electron thì thu được ion mang điện tích gì?','For Z = 11 (sodium), what ion forms when you remove 1 electron?'),T('Vì sao nguyên tử luôn trung hòa về điện?','Why is an atom electrically neutral?')],
+ concl:T('Nguyên tử gồm hạt nhân (proton mang điện dương, neutron không mang điện) và lớp vỏ electron mang điện âm. Số proton quyết định nguyên tố. Nguyên tử trung hòa khi số proton bằng số electron; mất hoặc nhận electron thì thành ion.','An atom has a nucleus (positive protons and neutral neutrons) surrounded by negative electrons. The number of protons decides the element. An atom is neutral when protons equal electrons; losing or gaining electrons makes an ion.')},
+
+/* 2. pH và chất chỉ thị */
+{id:'ph',g:'vo',title:T('Thang pH và chất chỉ thị','The pH Scale and Indicators'),grade:T('Lớp 8–9','Grades 8–9'),
+ goal:T('Đổi độ pH của dung dịch và chọn chất chỉ thị để xem màu thay đổi thế nào.','Change the pH of a solution and pick an indicator to see how its colour changes.'),
+ ctl:[{k:'pH',label:'pH',min:0,max:14,step:.5,v:3,u:'',d:1},{k:'ind',label:T('Chất chỉ thị','Indicator'),type:'select',v:0,opts:[[0,'Quỳ tím'],[1,'Phenolphtalein'],[2,'Metyl da cam']]}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const c=PHC(s.ind,s.pH);beaker(300,92,200,230,`rgba(${c[0]},${c[1]},${c[2]},.78)`,.8);
+  const nH=s.pH<7?Math.round((7-s.pH)*5):0,nO=s.pH>7?Math.round((s.pH-7)*5):0;
+  for(let i=0;i<nH+nO;i++){const x=324+((i*67)%152)+Math.sin(s.t*.9+i)*7,y=165+((i*43)%135)+Math.cos(s.t*.7+i*1.7)*7,ac=i<nH;
+   ctx.fillStyle=ac?'#ef4444':'#2563eb';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();txt(ac?'H⁺':'OH⁻',x,y+1,{size:ac?9:7.5,bold:1,col:'#fff'});}
+  txt(['Quỳ tím','Phenolphtalein','Metyl da cam'][s.ind],400,66,{bold:1,size:17});
+  const x0=70,x1=730,by=372,bw=x1-x0,g=ctx.createLinearGradient(x0,0,x1,0);
+  [[0,'#dc2626'],[3/14,'#f97316'],[5/14,'#facc15'],[.5,'#22c55e'],[9/14,'#38bdf8'],[11/14,'#6366f1'],[1,'#7c3aed']].forEach(a=>g.addColorStop(a[0],a[1]));
+  ctx.fillStyle=g;ctx.fillRect(x0,by,bw,26);
+  for(let i=0;i<=14;i++){const x=x0+bw*i/14;line(x,by+26,x,by+32,'#1c2433',2);txt(String(i),x,by+46,{size:13});}
+  const mx=x0+bw*s.pH/14;ctx.fillStyle='#1c2433';ctx.beginPath();ctx.moveTo(mx,by-2);ctx.lineTo(mx-9,by-16);ctx.lineTo(mx+9,by-16);ctx.closePath();ctx.fill();
+  txt('pH = '+f(s.pH,1),mx,by-30,{bold:1,size:15});
+  txt('AXIT',x0+bw*.18,by+72,{size:14,bold:1,col:'#dc2626'});txt('TRUNG TÍNH',x0+bw*.5,by+72,{size:14,bold:1,col:'#16a34a'});txt('BAZƠ',x0+bw*.83,by+72,{size:14,bold:1,col:'#6366f1'});},
+ read(s){const near=SUBST.reduce((a,b)=>Math.abs(b[0]-s.pH)<Math.abs(a[0]-s.pH)?b:a);
+  return row('pH',f(s.pH,1))+row('[H⁺]','10<sup>−'+f(s.pH,1)+'</sup> mol/L')+row(T('Gần giống','Similar to'),near[1])+
+   verdict(s.pH<7?T('Dung dịch axit (pH < 7)','Acidic solution (pH < 7)'):s.pH>7?T('Dung dịch bazơ (pH > 7)','Basic solution (pH > 7)'):T('Dung dịch trung tính (pH = 7)','Neutral solution (pH = 7)'));},
+ qs:[T('Quỳ tím đổi màu thế nào trong dung dịch axit, bazơ và trung tính?','How does litmus change colour in acidic, basic and neutral solutions?'),T('Phenolphtalein đổi màu ở khoảng pH nào? Vì sao nó không hợp để nhận ra axit?','Around which pH does phenolphthalein change colour? Why is it no good for spotting acids?'),T('pH giảm đi 1 đơn vị thì nồng độ H⁺ tăng bao nhiêu lần?','If pH drops by 1 unit, by what factor does [H⁺] increase?')],
+ concl:T('pH < 7 là axit, pH = 7 là trung tính, pH > 7 là bazơ. pH càng nhỏ axit càng mạnh. Mỗi chất chỉ thị đổi màu trong một khoảng pH riêng nên dùng để nhận biết môi trường dung dịch.','pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic. The lower the pH, the stronger the acid. Each indicator changes colour in its own pH range, so indicators reveal the nature of a solution.')},
+
+/* 3. Phản ứng trung hòa */
+{id:'trunghoa',g:'vo',title:T('Phản ứng trung hòa','Neutralisation'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Nhỏ dung dịch NaOH vào axit HCl có phenolphtalein, theo dõi pH và điểm tương đương.','Add NaOH solution to HCl with phenolphthalein and follow the pH and the equivalence point.'),
+ ctl:[{k:'Ca',label:T('Nồng độ HCl (25 mL)','HCl concentration (25 mL)'),type:'select',v:.1,opts:[[.05,'0,05 M'],[.1,'0,1 M'],[.2,'0,2 M']]},
+      {k:'V',label:T('Thể tích NaOH 0,1 M đã nhỏ','Volume of 0.1 M NaOH added'),min:0,max:60,step:.5,v:0,u:'mL',d:1}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const pH=NEUT(s.Ca,s.V),c=PHC(1,pH),bx=215,bt=40,bb=250,cap=60,ly=bt+(bb-bt)*s.V/cap;
+  txt('HCl + NaOH → NaCl + H₂O',230,20,{bold:1,size:16});
+  ctx.fillStyle='rgba(120,160,230,.55)';ctx.fillRect(bx+1,ly,28,bb-ly);ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=2.5;ctx.strokeRect(bx,bt,30,bb-bt);ctx.restore();
+  for(let m=0;m<=60;m+=10){const y=bt+(bb-bt)*m/cap;line(bx-8,y,bx,y,'#1c2433',1.5);txt(String(m),bx-12,y,{size:11,align:'right',col:MUTE});}
+  line(bx+15,bb,bx+15,bb+30,'#1c2433',3);txt('NaOH 0,1 M',bx+44,110,{size:14,align:'left',bold:1,col:'#2563eb'});
+  if(s.V>0&&s.V<cap){const dy=bb+34+((s.t*70)%46);ctx.fillStyle='#5b8def';ctx.beginPath();ctx.arc(bx+15,dy,3.5,0,7);ctx.fill();}
+  beaker(150,310,160,120,`rgba(${c[0]},${c[1]},${c[2]},.72)`,.35+.55*s.V/cap);
+  txt('HCl '+f(s.Ca,2)+' M · 25 mL',230,448,{size:13,col:MUTE});
+  const px=v=>470+300*v/60,py=h=>380-320*h/14;
+  line(470,380,780,380,'#1c2433',2);line(470,380,470,50,'#1c2433',2);txt('V NaOH (mL)',775,408,{size:13,align:'right',col:MUTE});txt('pH',470,36,{size:13,col:MUTE});
+  [0,20,40,60].forEach(v=>{line(px(v),380,px(v),386,'#1c2433',1.5);txt(String(v),px(v),398,{size:12,col:MUTE});});
+  [0,7,14].forEach(h=>{line(464,py(h),470,py(h),'#1c2433',1.5);txt(String(h),458,py(h),{size:12,align:'right',col:MUTE});});
+  line(470,py(7),770,py(7),'#cbd5e1',1,[4,4]);const ve=s.Ca*250;line(px(ve),50,px(ve),380,'#16a34a',1.5,[5,5]);txt(T('Điểm tương đương','Equivalence point'),px(ve)+6,64,{size:12,align:'left',col:'#16a34a',bold:1});
+  ctx.save();ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();for(let v=0;v<=60;v+=.25){const X=px(v),Y=py(NEUT(s.Ca,v));v?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();ctx.restore();
+  ctx.fillStyle='#dc4a26';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px(s.V),py(pH),7,0,7);ctx.fill();ctx.stroke();},
+ read(s){const pH=NEUT(s.Ca,s.V),ve=s.Ca*250,eq=Math.abs(s.V-ve)<1e-9;
+  return row(T('Thể tích NaOH cần để trung hòa','NaOH needed to neutralise'),f(ve,1)+' mL')+row('pH',f(pH,1))+row(T('Màu phenolphtalein','Phenolphthalein colour'),pH>=8.2?T('Hồng','Pink'):T('Không màu','Colourless'))+
+   verdict(eq?T('Vừa đủ: axit và bazơ phản ứng hết, tạo muối NaCl và nước (pH = 7)','Exactly neutralised: acid and base used up, giving NaCl and water (pH = 7)'):(s.V<ve?T('Còn dư axit HCl, dung dịch có tính axit','HCl in excess: the solution is acidic'):T('Đã dư NaOH, dung dịch có tính bazơ','NaOH in excess: the solution is basic')));},
+ qs:[T('Vì sao dung dịch chuyển hồng ngay khi nhỏ quá điểm tương đương một chút?','Why does the solution turn pink just after the equivalence point?'),T('Gấp đôi nồng độ HCl thì cần gấp mấy lần thể tích NaOH?','If the HCl concentration doubles, how much more NaOH is needed?'),T('Vì sao đường cong pH tăng rất nhanh quanh điểm tương đương?','Why does the pH curve rise so steeply near the equivalence point?')],
+ concl:T('Axit tác dụng với bazơ tạo muối và nước gọi là phản ứng trung hòa. Điểm tương đương đạt khi số mol H⁺ bằng số mol OH⁻. Quanh điểm này chỉ cần thêm một giọt bazơ là pH nhảy vọt, nên chuẩn độ nhận ra được bằng chất chỉ thị.','An acid reacting with a base to give a salt and water is neutralisation. The equivalence point is reached when moles of H⁺ equal moles of OH⁻. Near it, one more drop of base makes the pH jump, so an indicator can spot it.')},
+
+/* 4. Dãy hoạt động hóa học */
+{id:'kimloai',g:'vo',title:T('Dãy hoạt động hóa học của kim loại','The Metal Activity Series'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Thả các kim loại vào axit và muối để xem kim loại nào đẩy được kim loại khác.','Drop metals into acid and salt solutions to see which metals displace others.'),
+ ctl:[{k:'m',label:T('Kim loại','Metal'),type:'select',v:1,opts:MET.map((x,i)=>[i,x[1]+' ('+x[0]+')'])},
+      {k:'so',label:T('Dung dịch','Solution'),type:'select',v:0,opts:SOLN.map((x,i)=>[i,x[0]])},
+      {type:'button',label:T('↻ Thả lại kim loại','↻ Drop the metal again'),act(s){s.p=0;}}],
+ init(s){s.t=0;s.p=0;s.key='';},
+ draw(s,dt){s.t+=dt;const key=s.m+'-'+s.so;if(s.key!==key){s.key=key;s.p=0;}
+  const mp=MPOS[s.m],sp=SOLPOS[s.so],react=mp<sp;if(react)s.p=Math.min(1,s.p+dt/10);const p=s.p;
+  SERIES.forEach((nm,i)=>{const x=70+i*125;ctx.save();ctx.fillStyle=i===mp?'#dbeafe':(i===sp?'#ffedd5':'#f1f5f9');ctx.strokeStyle=i===mp?'#2563eb':(i===sp?'#ea580c':'#cbd5e1');ctx.lineWidth=i===mp||i===sp?3:1.5;ctx.beginPath();ctx.roundRect(x,40,100,36,8);ctx.fill();ctx.stroke();ctx.restore();txt(nm,x+50,59,{bold:1,size:17,col:nm==='H'?'#64748b':'#1c2433'});});
+  txt(T('Dãy hoạt động hóa học (mạnh → yếu)','Activity series (strong → weak)'),400,96,{size:13,col:MUTE});
+  const al=s.so===1?.55*(1-.85*p):.35;const sc=s.so===1?`rgba(40,110,225,${al})`:'rgba(190,220,245,.35)';
+  beaker(280,150,240,230,sc,.75);
+  ctx.fillStyle=MET[s.m][3];ctx.strokeStyle='#1c2433';ctx.lineWidth=1.5;ctx.fillRect(392,112,26,238);ctx.strokeRect(392,112,26,238);
+  if(react&&s.so>0&&p>0){const th=1+7*p,dep=s.so===1?'#c2410c':(s.so===2?'#f8fafc':'#94a3b8');ctx.fillStyle=dep;ctx.fillRect(392-th,203,26+2*th,147);ctx.strokeRect(392-th,203,26+2*th,147);}
+  if(react&&s.so===0){const nb=[16,10,6][s.m];for(let i=0;i<nb;i++){const sp2=[1.8,1,.5][s.m];const y=350-((s.t*70*sp2+i*29)%140),x=405+Math.sin(i*2.1+s.t*3)*36;bub(x,y,3+(i%3));}}
+  txt(SOLN[s.so][0],400,404,{size:14,bold:1,col:MUTE});
+  txt(react?metalEq(s.m,s.so):T('Không xảy ra phản ứng','No reaction'),400,436,{bold:1,size:17,col:react?'#16a34a':'#b45309'});},
+ read(s){const mp=MPOS[s.m],sp=SOLPOS[s.so],react=mp<sp;
+  const obs=!react?T('Không có hiện tượng','Nothing happens'):[T('Có bọt khí H₂ thoát ra từ bề mặt kim loại','H₂ gas bubbles off the metal'),T('Kim loại phủ lớp đồng đỏ, màu xanh của dung dịch nhạt dần','The metal is coated with red-brown copper and the blue fades'),T('Có lớp bạc trắng bám vào kim loại','A white layer of silver coats the metal'),T('Kim loại phủ lớp kẽm xám','The metal is coated with grey zinc')][s.so];
+  return row(T('Kim loại','Metal'),MET[s.m][1]+' ('+MET[s.m][0]+')')+row(T('Dung dịch','Solution'),SOLN[s.so][0])+row(T('Hiện tượng','Observation'),obs)+
+   verdict(react?T('Kim loại đứng trước trong dãy hoạt động đẩy được H hoặc kim loại đứng sau ra khỏi dung dịch','A metal earlier in the series displaces H or a later metal from solution'):T('Kim loại đứng sau (hoặc cùng vị trí) không đẩy được → không phản ứng','A later (or same) metal cannot displace it, so there is no reaction'));},
+ qs:[T('Vì sao Cu không tan trong axit HCl loãng nhưng Zn thì có?','Why does Cu not dissolve in dilute HCl while Zn does?'),T('Sắt nhúng vào dung dịch CuSO₄ có hiện tượng gì? Viết phương trình.','What happens when iron is dipped in CuSO₄ solution? Write the equation.'),T('Đồng có đẩy được bạc ra khỏi dung dịch AgNO₃ không? Vì sao?','Does copper displace silver from AgNO₃ solution? Why?')],
+ concl:T('Dãy hoạt động hóa học xếp kim loại từ mạnh đến yếu: Mg, Zn, Fe, (H), Cu, Ag. Kim loại đứng trước H đẩy được H₂ khỏi axit. Kim loại đứng trước đẩy được kim loại đứng sau ra khỏi dung dịch muối.','The activity series ranks metals from strong to weak: Mg, Zn, Fe, (H), Cu, Ag. A metal before H releases H₂ from acids, and a metal earlier in the series displaces a later one from its salt solution.')},
+
+/* 5. Tốc độ phản ứng */
+{id:'tocdo',g:'vo',title:T('Tốc độ phản ứng','Reaction Rate'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Thay đổi nhiệt độ, nồng độ và chất xúc tác để xem phản ứng A + B → C nhanh hay chậm.','Change temperature, concentration and catalyst to see whether the reaction A + B → C goes faster or slower.'),
+ ctl:[{k:'T',label:T('Nhiệt độ','Temperature'),min:5,max:80,step:5,v:25,u:'°C'},
+      {k:'c',label:T('Nồng độ chất A','Concentration of A'),min:1,max:10,step:1,v:4,u:''},
+      {k:'cat',label:T('Chất xúc tác','Catalyst'),type:'select',v:0,opts:[[0,'Không có'],[1,'Có xúc tác']]},
+      {type:'button',label:T('↻ Làm lại từ đầu','↻ Start over'),act(s){s.key='';}}],
+ init(s){s.key='';s.P=[];s.prod=0;s.ev=[];s.hist=[];s.t=0;s.hh=0;},
+ draw(s,dt){const key=s.c;if(s.key!==key){s.key=key;s.t=0;s.prod=0;s.ev=[];s.hist=[];s.hh=0;s.P=[];const na=s.c*4;
+   for(let i=0;i<na+20;i++){const a=Math.random()*6.283;s.P.push({x:60+Math.random()*440,y:80+Math.random()*300,vx:Math.cos(a),vy:Math.sin(a),ty:i<na?0:1,cd:0});}}
+  s.t+=dt;const v=110*Math.sqrt((s.T+273)/298),pr=clamp(.15*Math.pow(2,(s.T-25)/10)*(s.cat?3:1),0,1),P=s.P;
+  for(const q of P){q.x+=q.vx*v*dt;q.y+=q.vy*v*dt;if(q.x<47||q.x>513){q.vx*=-1;q.x=clamp(q.x,47,513);}if(q.y<67||q.y>393){q.vy*=-1;q.y=clamp(q.y,67,393);}q.cd-=dt;}
+  for(let i=0;i<P.length;i++){const a=P[i];if(a.ty!==0||a.dead)continue;for(let j=0;j<P.length;j++){const b=P[j];if(b.ty!==1||b.dead||a.cd>0||b.cd>0)continue;
+    if(Math.hypot(a.x-b.x,a.y-b.y)<15){a.cd=b.cd=.35;if(Math.random()<pr){a.ty=2;b.dead=1;s.prod++;s.ev.push(s.t);}break;}}}
+  s.P=P.filter(q=>!q.dead);s.hh+=dt;if(s.hh>.5){s.hh=0;s.hist.push([s.t,s.prod]);if(s.hist.length>130)s.hist.shift();}
+  ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=3;ctx.strokeRect(40,60,480,340);ctx.restore();txt('A + B → C',280,32,{bold:1,size:18});
+  for(const q of s.P){ctx.fillStyle=['#2563eb','#f59e0b','#16a34a'][q.ty];ctx.strokeStyle='#1c2433';ctx.lineWidth=1;ctx.beginPath();ctx.arc(q.x,q.y,q.ty===2?9:7,0,7);ctx.fill();ctx.stroke();}
+  [['#2563eb',T('Chất A','Substance A')],['#f59e0b',T('Chất B','Substance B')],['#16a34a',T('Sản phẩm C','Product C')]].forEach((l,i)=>{ctx.fillStyle=l[0];ctx.beginPath();ctx.arc(70+i*150,430,7,0,7);ctx.fill();txt(l[1],84+i*150,430,{size:14,align:'left',col:MUTE});});
+  const cx0=580,cx1=780,cy0=380,cy1=80,tm=Math.max(60,s.t),t0=tm-60,ym=Math.max(10,s.c*4);
+  line(cx0,cy0,cx1,cy0,'#1c2433',2);line(cx0,cy0,cx0,cy1-12,'#1c2433',2);txt(T('Sản phẩm C theo thời gian','Product C over time'),680,48,{size:13,bold:1,col:MUTE});txt(T('thời gian','time'),cx1,cy0+18,{size:12,align:'right',col:MUTE});
+  ctx.save();ctx.strokeStyle='#16a34a';ctx.lineWidth=3;ctx.beginPath();let first=1;for(const h of s.hist){const X=cx0+(h[0]-t0)/60*(cx1-cx0),Y=cy0-(cy0-cy1)*h[1]/ym;if(X<cx0)continue;first?ctx.moveTo(X,Y):ctx.lineTo(X,Y);first=0;}ctx.stroke();ctx.restore();},
+ read(s){const rate=s.ev.filter(t=>t>s.t-5).length/Math.min(5,Math.max(s.t,.5));
+  return row(T('Nhiệt độ','Temperature'),s.T+' °C')+row(T('Xúc tác','Catalyst'),s.cat?T('Có xúc tác','With catalyst'):T('Không dùng','None'))+row(T('Sản phẩm C đã tạo','Product C formed'),s.prod)+row(T('Tốc độ phản ứng','Reaction rate'),f(rate,1)+' '+T('hạt/giây','particles/s'))+
+   verdict(T('Nóng hơn, đặc hơn hoặc có xúc tác → hạt va chạm có hiệu quả nhiều hơn → phản ứng nhanh hơn','Hotter, more concentrated or catalysed → more effective collisions → faster reaction'));},
+ qs:[T('Tăng nhiệt độ thêm 10 °C thì tốc độ phản ứng thay đổi thế nào?','How does the rate change when the temperature rises by 10 °C?'),T('Vì sao tăng nồng độ A làm phản ứng nhanh hơn?','Why does raising the concentration of A speed up the reaction?'),T('Chất xúc tác có bị tiêu hao trong phản ứng không?','Is a catalyst used up in the reaction?')],
+ concl:T('Phản ứng xảy ra khi các hạt va chạm hiệu quả. Tăng nhiệt độ, tăng nồng độ hoặc dùng chất xúc tác làm số va chạm hiệu quả tăng nên tốc độ phản ứng tăng. Chất xúc tác làm phản ứng nhanh hơn mà không bị tiêu hao.','Reactions happen when particles collide effectively. Higher temperature, higher concentration or a catalyst increases effective collisions and so the rate. A catalyst speeds a reaction up without being used up.')},
+
+/* 6. Cân bằng phương trình hóa học */
+{id:'canbang',g:'vo',title:T('Cân bằng phương trình hóa học','Balancing Chemical Equations'),grade:T('Lớp 8','Grade 8'),
+ goal:T('Chỉnh hệ số trước mỗi chất sao cho số nguyên tử mỗi nguyên tố ở hai vế bằng nhau.','Adjust the coefficients until each element has the same number of atoms on both sides.'),
+ ctl:[{k:'r',label:T('Phản ứng','Reaction'),type:'select',v:0,opts:RX.map((x,i)=>[i,x.n])},
+      {k:'a',label:T('Hệ số chất 1','Coefficient of substance 1'),min:1,max:6,step:1,v:1,u:''},{k:'b',label:T('Hệ số chất 2','Coefficient of substance 2'),min:1,max:6,step:1,v:1,u:''},
+      {k:'c',label:T('Hệ số chất 3','Coefficient of substance 3'),min:1,max:6,step:1,v:1,u:''},{k:'d',label:T('Hệ số chất 4','Coefficient of substance 4'),min:1,max:6,step:1,v:1,u:''}],
+ init(s){},
+ draw(s,dt){const r=RX[s.r],co=[s.a,s.b,s.c,s.d],fm=r.sp.map((x,i)=>(co[i]>1?co[i]+' ':'')+x[0]);
+  txt(fm[0]+' + '+fm[1]+' → '+fm[2]+' + '+fm[3],400,40,{bold:1,size:24});
+  txt(T('Vế trái (chất tham gia)','Left side (reactants)'),200,92,{size:14,col:MUTE});txt(T('Vế phải (sản phẩm)','Right side (products)'),600,92,{size:14,col:MUTE});
+  const els=[];r.sp.forEach(x=>{for(const k in x[1])if(!els.includes(k))els.push(k);});
+  const cnt=(e,i)=>co[i]*(r.sp[i][1][e]||0),L=els.map(e=>cnt(e,0)+cnt(e,1)),Rr=els.map(e=>cnt(e,2)+cnt(e,3)),mx=Math.max(8,...L,...Rr),u=Math.min(15,290/mx);
+  els.forEach((e,i)=>{const y=150+i*85,ok=L[i]===Rr[i],col1=ok?'#16a34a':'#2563eb',col2=ok?'#16a34a':'#dc4a26';
+   ctx.fillStyle=col1;ctx.fillRect(370-L[i]*u,y-14,L[i]*u,28);ctx.fillStyle=col2;ctx.fillRect(430,y-14,Rr[i]*u,28);
+   txt(String(L[i]),364-L[i]*u,y,{size:16,bold:1,align:'right'});txt(String(Rr[i]),436+Rr[i]*u,y,{size:16,bold:1,align:'left'});
+   atomDot(400,y,e,18,ok?'#16a34a':null);txt(ok?'✓':'≠',765,y,{size:22,bold:1,col:ok?'#16a34a':'#dc2626'});});},
+ read(s){const r=RX[s.r],co=[s.a,s.b,s.c,s.d],els=[];r.sp.forEach(x=>{for(const k in x[1])if(!els.includes(k))els.push(k);});
+  const cnt=(e,i)=>co[i]*(r.sp[i][1][e]||0),Ls=els.map(e=>e+': '+(cnt(e,0)+cnt(e,1))).join(', '),Rs=els.map(e=>e+': '+(cnt(e,2)+cnt(e,3))).join(', ');
+  const ok=els.every(e=>cnt(e,0)+cnt(e,1)===cnt(e,2)+cnt(e,3)),g=co.reduce(gcd);
+  return row(T('Vế trái','Left side'),Ls)+row(T('Vế phải','Right side'),Rs)+verdict(!ok?T('Chưa cân bằng: chỉnh hệ số cho đến khi hai vế bằng nhau','Not balanced: adjust the coefficients until both sides match'):(g===1?T('Đã cân bằng và hệ số tối giản ✓','Balanced, with the simplest whole-number coefficients ✓'):T('Đã cân bằng nhưng còn rút gọn được: hãy chia các hệ số cho ước chung','Balanced, but it can be simplified: divide the coefficients by their common factor')));},
+ qs:[T('Cân bằng phản ứng Al + HCl → AlCl₃ + H₂. Bắt đầu từ nguyên tố nào cho dễ?','Balance Al + HCl → AlCl₃ + H₂. Which element is the easiest to start with?'),T('Vì sao chỉ được đổi hệ số mà không được đổi chỉ số trong công thức?','Why can you change coefficients but not the subscripts in a formula?'),T('Cân bằng Fe₂O₃ + CO → Fe + CO₂ và kiểm tra hệ số có tối giản không.','Balance Fe₂O₃ + CO → Fe + CO₂ and check the coefficients are the simplest.')],
+ concl:T('Trong phản ứng hóa học, số nguyên tử của mỗi nguyên tố được bảo toàn nên khối lượng được bảo toàn. Cân bằng phương trình là chọn hệ số nhỏ nhất sao cho số nguyên tử mỗi nguyên tố ở hai vế bằng nhau.','In a chemical reaction the atoms of each element are conserved, so mass is conserved. Balancing means choosing the smallest whole-number coefficients so that each element has equal atoms on both sides.')},
+
+/* 7. Hiđrocacbon no */
+{id:'ankan',g:'huu',title:T('Hiđrocacbon no (ankan)','Saturated Hydrocarbons (Alkanes)'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Tăng số nguyên tử cacbon để xem công thức, cấu tạo, khối lượng mol và nhiệt độ sôi của dãy ankan.','Increase the number of carbons to see the formula, structure, molar mass and boiling point of the alkanes.'),
+ ctl:[{k:'n',label:T('Số nguyên tử cacbon (n)','Number of carbons (n)'),min:1,max:8,step:1,v:3,u:''}],
+ init(s){},
+ draw(s,dt){const n=s.n,x0=400-(n-1)*40,y=235,nm=ANK[n-1];
+  txt('C'+(n>1?SUBN(n):'')+'H'+SUBN(2*n+2),400,34,{size:30,bold:1});txt(nm[0],400,72,{size:18,bold:1,col:'#0f9d6b'});
+  for(let i=0;i<n;i++){const x=x0+i*80;if(i<n-1)line(x,y,x+80,y,'#1c2433',3);line(x,y,x,y-58,'#1c2433',2.5);line(x,y,x,y+58,'#1c2433',2.5);if(i===0)line(x,y,x-58,y,'#1c2433',2.5);if(i===n-1)line(x,y,x+58,y,'#1c2433',2.5);}
+  for(let i=0;i<n;i++){const x=x0+i*80;atomDot(x,y,'C',17);atomDot(x,y-58,'H',11);atomDot(x,y+58,'H',11);if(i===0)atomDot(x-58,y,'H',11);if(i===n-1)atomDot(x+58,y,'H',11);}
+  txt(T('Nhiệt độ sôi của các ankan (°C)','Boiling points of the alkanes (°C)'),400,346,{size:13,col:MUTE});
+  ANK.forEach((a,i)=>{const h=Math.max(3,(a[2]+170)/300*66),x=140+i*70;ctx.fillStyle=i===n-1?'#0f9d6b':'#cbd5e1';ctx.fillRect(x-20,440-h,40,h);txt(String(i+1),x,452,{size:11,col:MUTE});});},
+ read(s){const n=s.n,nm=ANK[n-1];
+  return row(T('Công thức chung CₙH₂ₙ₊₂','General formula CₙH₂ₙ₊₂'),'C'+(n>1?SUBN(n):'')+'H'+SUBN(2*n+2))+row(T('Khối lượng mol','Molar mass'),(14*n+2)+' g/mol')+row(T('Số liên kết C–H / C–C','C–H / C–C bonds'),(2*n+2)+' / '+(n-1))+
+   row(T('Nhiệt độ sôi','Boiling point'),f(nm[2],1)+' °C')+row(T('Thể ở 25 °C','State at 25 °C'),n<=4?T('Khí','Gas'):T('Lỏng','Liquid'))+
+   verdict(T('Mỗi nguyên tử C tạo đủ 4 liên kết đơn → hiđrocacbon no','Every carbon makes 4 single bonds → saturated hydrocarbon'));},
+ qs:[T('Hai ankan liên tiếp hơn kém nhau nhóm nguyên tử nào? Khối lượng mol hơn kém bao nhiêu?','Two consecutive alkanes differ by which group of atoms? By how much does the molar mass change?'),T('Ankan nào là khí, ankan nào là lỏng ở nhiệt độ phòng? Vì sao?','Which alkanes are gases and which are liquids at room temperature? Why?'),T('Vì sao gọi là hiđrocacbon "no"?','Why are they called "saturated" hydrocarbons?')],
+ concl:T('Ankan có công thức CₙH₂ₙ₊₂, chỉ có liên kết đơn. Mạch cacbon càng dài thì khối lượng mol và nhiệt độ sôi càng cao: từ C₁ đến C₄ là khí, từ C₅ trở đi là lỏng rồi rắn.','Alkanes have the formula CₙH₂ₙ₊₂ and only single bonds. The longer the carbon chain, the higher the molar mass and boiling point: C₁ to C₄ are gases, from C₅ they are liquids and then solids.')},
+
+/* 8. Phản ứng cháy */
+{id:'chay',g:'huu',title:T('Phản ứng cháy của hiđrocacbon','Combustion of Hydrocarbons'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Chọn nhiên liệu và thể tích khí để tính lượng oxi cần dùng và sản phẩm CO₂, H₂O tạo thành.','Choose a fuel and its gas volume to find the oxygen needed and the CO₂ and H₂O produced.'),
+ ctl:[{k:'fu',label:T('Nhiên liệu','Fuel'),type:'select',v:0,opts:FU.map((x,i)=>[i,x[0]+' '+x[1]])},
+      {k:'V',label:T('Thể tích khí nhiên liệu','Volume of fuel gas'),min:1,max:10,step:1,v:2,u:'L'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const F=FU[s.fu],V=s.V,h=50+V*13,w=34+V*3,fl=Math.sin(s.t*13)*3,base=380;
+  txt(F[5],400,30,{bold:1,size:20});
+  ctx.fillStyle='#64748b';ctx.fillRect(96,base+18,88,26);ctx.fillRect(130,base,20,20);
+  const flame=(k,col)=>{const hh=h*k,ww=w*k;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(140,base);ctx.bezierCurveTo(140-ww,base-hh*.3,140-ww*.4,base-hh*.7,140+fl*k,base-hh);ctx.bezierCurveTo(140+ww*.4,base-hh*.7,140+ww,base-hh*.3,140,base);ctx.fill();};
+  flame(1,'#f97316');flame(.62,'#fde047');ctx.fillStyle='#60a5fa';ctx.beginPath();ctx.ellipse(140,base-6,w*.3,9,0,0,7);ctx.fill();
+  const items=[[V,'#f59e0b',F[1]],[V*F[2],'#60a5fa','O₂'],[V*F[3],'#64748b','CO₂'],[V*F[4],'#38bdf8',T('H₂O (hơi)','H₂O (vapour)')]];
+  line(300,400,770,400,'#1c2433',2);
+  items.forEach((it,i)=>{const x=345+i*115,hb=it[0]*7.2;ctx.fillStyle=it[1];ctx.fillRect(x-35,400-hb,70,hb);txt(f(it[0],1)+' L',x,400-hb-14,{bold:1,size:15});txt(it[2],x,424,{size:15,bold:1});});},
+ read(s){const F=FU[s.fu],V=s.V;
+  return row(T('Oxi cần dùng','Oxygen needed'),f(V*F[2],1)+' L')+row(T('Không khí cần (O₂ chiếm 20%)','Air needed (20% O₂)'),f(V*F[2]*5,1)+' L')+row('CO₂',f(V*F[3],1)+' L')+row(T('Hơi nước','Water vapour'),f(V*F[4],1)+' L')+
+   verdict(T('Các khí đo cùng điều kiện có thể tích tỉ lệ với hệ số trong phương trình','Gases measured under the same conditions have volumes in the ratio of the coefficients'));},
+ qs:[T('Đốt 1 L khí metan cần bao nhiêu lít oxi? Bao nhiêu lít không khí?','How many litres of oxygen and of air are needed to burn 1 L of methane?'),T('Chất nào cần nhiều oxi nhất để đốt cùng thể tích?','Which fuel needs the most oxygen for the same volume?'),T('Vì sao phải thông gió khi đun bếp gas trong phòng kín?','Why must you ventilate when using a gas stove in a closed room?')],
+ concl:T('Hiđrocacbon cháy trong oxi tạo CO₂ và H₂O, tỏa nhiều nhiệt. Với các khí đo cùng điều kiện, thể tích tỉ lệ với hệ số phương trình nên tính nhanh được lượng oxi cần và sản phẩm.','Hydrocarbons burn in oxygen to give CO₂ and H₂O and release a lot of heat. For gases under the same conditions the volumes follow the coefficients, so the oxygen needed and the products are easy to find.')},
+
+/* 9. Liên kết và nước brom */
+{id:'lienket',g:'huu',title:T('Liên kết đơn, đôi, ba và nước brom','Single, Double, Triple Bonds and Bromine Water'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Dẫn từng loại khí vào nước brom để phân biệt hiđrocacbon no với hiđrocacbon có liên kết đôi, liên kết ba.','Bubble each gas through bromine water to tell saturated hydrocarbons from those with double or triple bonds.'),
+ ctl:[{k:'mol',label:T('Hiđrocacbon','Hydrocarbon'),type:'select',v:1,opts:[[0,'Etan C₂H₆'],[1,'Etilen C₂H₄'],[2,'Axetilen C₂H₂']]},
+      {k:'V',label:T('Lượng khí đã dẫn vào','Amount of gas passed in'),min:0,max:100,step:5,v:0,u:'%'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const m=s.mol,y=215,xa=140,xb=250,K=[0,1,2][m],cons=clamp(s.V/100*K,0,1);
+  const hs=[[[xa-34,y-48],[xa-34,y+48],[xa-62,y],[xb+34,y-48],[xb+34,y+48],[xb+62,y]],[[xa-34,y-48],[xa-34,y+48],[xb+34,y-48],[xb+34,y+48]],[[xa-60,y],[xb+60,y]]][m];
+  hs.forEach(h=>line(h[0]<xa+50?xa:xb,y,h[0],h[1],'#1c2433',2.5));
+  const off=[[0],[-4,4],[-6,0,6]][m];off.forEach(o=>line(xa,y+o,xb,y+o,'#1c2433',3));
+  atomDot(xa,y,'C',17);atomDot(xb,y,'C',17);hs.forEach(h=>atomDot(h[0],h[1],'H',11));
+  txt(['Etan C₂H₆','Etilen C₂H₄','Axetilen C₂H₂'][m],195,120,{size:18,bold:1});txt([T('Liên kết đơn C–C','Single bond C–C'),T('Liên kết đôi C=C','Double bond C=C'),T('Liên kết ba C≡C','Triple bond C≡C')][m],195,330,{size:16,bold:1,col:'#0f9d6b'});
+  beaker(470,150,180,210,`rgba(245,158,11,${(.65*(1-cons)+.05).toFixed(2)})`,.75);
+  line(340,100,560,100,'#64748b',5);line(560,100,560,330,'#64748b',5);txt(T('Khí','Gas'),345,82,{size:14,col:MUTE,bold:1});
+  if(s.V>0)for(let i=0;i<6;i++)bub(560+Math.sin(i*2+s.t*3)*10,330-((s.t*60+i*23)%125),3+i%3);
+  txt(T('Nước brom (màu da cam)','Bromine water (orange)'),560,384,{size:13,col:MUTE});
+  txt(['C₂H₆ + Br₂ → '+T('không phản ứng','no reaction'),'C₂H₄ + Br₂ → C₂H₄Br₂','C₂H₂ + 2Br₂ → C₂H₂Br₄'][m],400,432,{bold:1,size:17,col:m?'#16a34a':'#b45309'});},
+ read(s){const m=s.mol,cons=clamp(s.V/100*[0,1,2][m],0,1);
+  return row(T('Liên kết giữa hai C','Bond between the carbons'),[T('Đơn','Single'),T('Đôi','Double'),T('Ba','Triple')][m])+row(T('Phản ứng với nước brom','Reaction with bromine water'),[T('Không phản ứng','No reaction'),T('Cộng 1 Br₂','Adds 1 Br₂'),T('Cộng 2 Br₂','Adds 2 Br₂')][m])+
+   row(T('Màu nước brom','Bromine water colour'),cons>=.99?T('Mất màu hoàn toàn','Fully decolourised'):cons>.02?T('Nhạt dần','Fading'):T('Da cam','Orange'))+
+   verdict(m===0?T('Hiđrocacbon no không làm mất màu nước brom','Saturated hydrocarbons do not decolourise bromine water'):T('Liên kết đôi, liên kết ba kém bền nên cộng brom → nước brom mất màu','Double and triple bonds are less stable and add bromine → the bromine water loses its colour'));},
+ qs:[T('Dẫn hỗn hợp metan và etilen qua nước brom dư thì khí nào thoát ra?','Which gas leaves when a methane and ethylene mixture passes through excess bromine water?'),T('Vì sao axetilen làm mất màu nước brom nhanh gấp đôi etilen (cùng lượng khí)?','Why does acetylene decolourise bromine water twice as fast as ethylene (same amount of gas)?'),T('Nêu cách phân biệt etan và etilen.','Describe how to tell ethane from ethylene.')],
+ concl:T('Hiđrocacbon có liên kết đôi (như etilen) hoặc liên kết ba (như axetilen) tham gia phản ứng cộng với brom làm nước brom mất màu. Hiđrocacbon no như etan không phản ứng, nên nước brom dùng để nhận biết chúng.','Hydrocarbons with double bonds (ethylene) or triple bonds (acetylene) add bromine and decolourise bromine water. Saturated hydrocarbons such as ethane do not react, so bromine water tells them apart.')},
+
+/* 10. Độ rượu */
+{id:'doruou',g:'huu',title:T('Rượu etylic và độ rượu','Ethanol and Alcohol Strength'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Thay đổi thể tích etanol và thể tích rượu để hiểu độ rượu được tính thế nào.','Change the volume of ethanol and of the drink to see how alcohol strength is calculated.'),
+ ctl:[{k:'Vr',label:T('Thể tích etanol nguyên chất','Volume of pure ethanol'),min:5,max:200,step:5,v:40,u:'mL'},{k:'Vt',label:T('Thể tích rượu (dung dịch)','Volume of the drink (solution)'),min:100,max:500,step:25,v:100,u:'mL'}],
+ init(s){},
+ draw(s,dt){const Vr=Math.min(s.Vr,s.Vt),Vt=s.Vt,deg=Vr/Vt*100,y0=410,k=330/500,hw=(Vt-Vr)*k,he=Vr*k;
+  ctx.fillStyle='rgba(80,160,235,.45)';ctx.fillRect(291,y0-hw,78,hw);ctx.fillStyle='rgba(245,158,11,.55)';ctx.fillRect(291,y0-hw-he,78,he);
+  ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(290,78);ctx.lineTo(290,y0);ctx.lineTo(370,y0);ctx.lineTo(370,78);ctx.stroke();ctx.restore();
+  for(let v=100;v<=500;v+=100){const y=y0-v*k;line(290,y,300,y,'#1c2433',1.5);txt(String(v),284,y,{size:11,align:'right',col:MUTE});}
+  txt(f(Vr,0)+' mL',378,y0-hw-he/2,{size:13,align:'left',bold:1,col:'#b45309'});txt(f(Vt-Vr,0)+' mL',378,y0-hw/2,{size:13,align:'left',bold:1,col:'#2563eb'});
+  const gx=625,gy=270,Rg=120;ctx.save();ctx.lineWidth=18;ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.arc(gx,gy,Rg,Math.PI,0);ctx.stroke();ctx.strokeStyle='#f59e0b';ctx.beginPath();ctx.arc(gx,gy,Rg,Math.PI,Math.PI+Math.PI*deg/100);ctx.stroke();ctx.restore();
+  for(let i=0;i<=10;i++){const a=Math.PI+Math.PI*i/10;txt(String(i*10),gx+Math.cos(a)*(Rg+26),gy+Math.sin(a)*(Rg+26),{size:12,col:MUTE});}
+  const a=Math.PI+Math.PI*deg/100;line(gx,gy,gx+Math.cos(a)*(Rg-26),gy+Math.sin(a)*(Rg-26),'#1c2433',4);ctx.fillStyle='#1c2433';ctx.beginPath();ctx.arc(gx,gy,9,0,7);ctx.fill();
+  txt(f(deg,1)+'°',gx,gy+50,{size:36,bold:1,col:'#b45309'});txt(T('Độ rượu','Alcohol strength'),gx,gy+86,{size:15,col:MUTE});
+  [[T('Bia','Beer'),'4–5°'],[T('Rượu vang','Wine'),'11–14°'],[T('Rượu mạnh','Spirits'),'≈ 40°'],[T('Cồn y tế','Medical alcohol'),'70°']].forEach((d,i)=>{txt(d[0],30,120+i*34,{size:14,align:'left'});txt(d[1],200,120+i*34,{size:14,align:'right',bold:1,col:'#b45309'});});
+  txt(T('Ví dụ','Examples'),30,86,{size:13,align:'left',col:MUTE,bold:1});},
+ read(s){const Vr=Math.min(s.Vr,s.Vt),deg=Vr/s.Vt*100;
+  return row(T('Độ rượu = Vetanol ÷ Vrượu × 100','Strength = V ethanol ÷ V drink × 100'),f(deg,1)+'°')+row(T('Khối lượng etanol (D = 0,79 g/mL)','Mass of ethanol (D = 0.79 g/mL)'),f(Vr*.79,0)+' g')+
+   verdict(s.Vr>s.Vt?T('Thể tích etanol không thể lớn hơn thể tích rượu','Ethanol volume cannot exceed the volume of the drink'):T('Rượu '+f(deg,0)+'° nghĩa là trong 100 mL rượu có '+f(deg,0)+' mL etanol nguyên chất','A '+f(deg,0)+'° drink has '+f(deg,0)+' mL of pure ethanol in every 100 mL'));},
+ qs:[T('Pha 40 mL etanol với nước đến đủ 100 mL được rượu bao nhiêu độ?','What strength results from mixing 40 mL of ethanol with water up to 100 mL?'),T('Muốn có 500 mL rượu 20° cần bao nhiêu mL etanol?','How much ethanol is needed for 500 mL of a 20° drink?'),T('Vì sao không uống rượu bia khi lái xe?','Why should you never drink alcohol and drive?')],
+ concl:T('Độ rượu là số mL etanol nguyên chất có trong 100 mL dung dịch rượu. Độ rượu = V etanol ÷ V dung dịch × 100. Etanol (C₂H₅OH) là chất lỏng, tan vô hạn trong nước, và ảnh hưởng xấu đến thần kinh khi uống.','Alcohol strength is the number of mL of pure ethanol in 100 mL of the drink: strength = V ethanol ÷ V solution × 100. Ethanol (C₂H₅OH) is a liquid that mixes with water in any ratio and harms the nervous system when drunk.')},
+
+/* 11. Lên men rượu */
+{id:'lenmen',g:'huu',title:T('Lên men rượu','Alcoholic Fermentation'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Chọn nhiệt độ, thời gian và lượng đường để xem nấm men biến glucozơ thành etanol và CO₂.','Choose temperature, time and sugar to see yeast turn glucose into ethanol and CO₂.'),
+ ctl:[{k:'T',label:T('Nhiệt độ','Temperature'),min:10,max:60,step:5,v:30,u:'°C'},{k:'h',label:T('Thời gian lên men','Fermentation time'),min:0,max:72,step:4,v:24,u:'h'},{k:'glu',label:T('Khối lượng glucozơ','Mass of glucose'),min:50,max:200,step:10,v:100,u:'g'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const r=FER(s),n=Math.round(14*r.act*(r.capped||r.rem<.5?0:1)*(.3+.7*r.rem/s.glu)),dead=s.T>=50;
+  txt('C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂',400,30,{bold:1,size:19});
+  beaker(190,130,200,260,'rgba(250,204,21,.4)',.8);
+  for(let i=0;i<22;i++){const x=205+((i*53)%170)+Math.sin(s.t+i)*3,y=190+((i*79)%185)+Math.cos(s.t*.8+i)*3;ctx.fillStyle=dead?'#94a3b8':'#a16207';ctx.beginPath();ctx.ellipse(x,y,5,3.5,i,0,7);ctx.fill();}
+  for(let i=0;i<n;i++){bub(210+((i*61)%160)+Math.sin(s.t*2+i)*5,385-((s.t*55+i*41)%185),3+i%3);}
+  line(290,130,290,92,'#64748b',4);line(290,92,330,92,'#64748b',4);line(330,92,330,112,'#64748b',4);
+  txt(dead?T('Nấm men chết ở nhiệt độ cao','Yeast dies at high temperature'):(r.capped?T('Cồn đạt ≈ 14°: nấm men ngừng hoạt động','About 14°: the yeast stops working'):T('Nấm men đang hoạt động','Yeast at work')),290,412,{size:13,bold:1,col:dead||r.capped?'#dc2626':'#16a34a'});
+  const bars=[[T('Glucozơ còn lại','Glucose left'),r.rem,'#f59e0b'],[T('Etanol','Ethanol'),r.eth,'#b45309'],['CO₂',r.co2,'#64748b']];
+  bars.forEach((b,i)=>{const y=150+i*82;txt(b[0],470,y-26,{size:14,align:'left',bold:1});ctx.fillStyle='#e2e8f0';ctx.fillRect(470,y-10,270,24);ctx.fillStyle=b[2];ctx.fillRect(470,y-10,270*b[1]/s.glu,24);txt(f(b[1],0)+' g',744,y+2,{size:14,align:'left'});});},
+ read(s){const r=FER(s);
+  return row(T('Hoạt tính nấm men','Yeast activity'),f(r.act*100,0)+'%')+row(T('Glucozơ đã lên men','Glucose fermented'),f(s.glu-r.rem,0)+' g')+row(T('Độ rượu thu được','Alcohol strength reached'),f(r.deg,1)+'°')+
+   verdict(s.T>=50?T('Quá nóng: nấm men bị chết, không lên men được','Too hot: the yeast dies and cannot ferment'):(r.act<.35?T('Nhiệt độ chưa thích hợp nên lên men chậm (tốt nhất 30–35 °C)','The temperature is not suitable, so fermentation is slow (best at 30–35 °C)'):T('Nhiệt độ thích hợp: nấm men chuyển đường thành etanol và CO₂','Suitable temperature: yeast turns sugar into ethanol and CO₂')));},
+ qs:[T('Nhiệt độ nào cho lên men nhanh nhất? Vì sao quá nóng lại không được?','Which temperature gives the fastest fermentation? Why is too hot no good?'),T('Từ 100 g glucozơ thu được tối đa bao nhiêu gam etanol?','What is the maximum mass of ethanol from 100 g of glucose?'),T('Bọt khí nổi lên trong bình là khí gì?','What gas makes the bubbles in the jar?')],
+ concl:T('Nấm men chuyển glucozơ thành etanol và khí CO₂ (men rượu) ở khoảng 30–35 °C. Nhiệt độ quá thấp làm lên men chậm, quá cao làm nấm men chết. Khi độ rượu đạt khoảng 14° nấm men ngừng hoạt động.','Yeast converts glucose into ethanol and CO₂ at about 30–35 °C. Too cold slows the process and too hot kills the yeast. At about 14° of alcohol the yeast stops working.')},
+
+/* 12. Đồng phân */
+{id:'dongphan',g:'huu',title:T('Đồng phân: cùng công thức, khác chất','Isomers: Same Formula, Different Substances'),grade:T('Lớp 9','Grade 9'),
+ goal:T('So sánh cấu tạo và tính chất của các chất có cùng công thức phân tử.','Compare the structure and properties of substances that share a molecular formula.'),
+ ctl:[{k:'f',label:T('Công thức phân tử','Molecular formula'),type:'select',v:1,opts:[[0,'C₄H₁₀'],[1,'C₂H₆O']]},
+      {k:'test',label:T('Phép thử','Test'),type:'select',v:0,opts:[[0,T('Quan sát cấu tạo','Look at the structure')],[1,T('Cho mẩu natri vào','Drop in a piece of sodium')],[2,T('So sánh nhiệt độ sôi','Compare boiling points')]]}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;txt(['C₄H₁₀','C₂H₆O'][s.f],400,30,{size:30,bold:1});txt(T('Một công thức phân tử, hai chất khác nhau','One molecular formula, two different substances'),400,64,{size:15,col:MUTE});
+  ISOD[s.f].forEach((d,i)=>{const cx=200+400*i,cy=175,M=ISOM[s.f*2+i];
+   M.B.forEach(b=>line(cx+M.A[b[0]].x,cy+M.A[b[0]].y,cx+M.A[b[1]].x,cy+M.A[b[1]].y,'#1c2433',2.5));
+   M.A.forEach(a=>atomDot(cx+a.x,cy+a.y,a.s,a.s==='H'?9:14));
+   txt(d.n,cx,272,{bold:1,size:17});txt(d.st,cx,298,{size:15,col:MUTE});
+   if(s.test===1){beaker(cx-32,335,64,70,'rgba(190,220,245,.45)',.6);ctx.fillStyle='#94a3b8';ctx.strokeStyle='#1c2433';ctx.lineWidth=1.5;ctx.fillRect(cx-6,366,12,10);ctx.strokeRect(cx-6,366,12,10);
+     if(d.na)for(let k=0;k<5;k++)bub(cx-12+k*6+Math.sin(s.t*3+k)*4,395-((s.t*50+k*17)%48),2.5+k%2);
+     txt(d.na?T('Có khí H₂ thoát ra','H₂ gas is released'):T('Không phản ứng','No reaction'),cx,432,{size:14,bold:1,col:d.na?'#16a34a':'#b45309'});}
+   if(s.test===2){const X0=cx-110,L=(d.bp+30)/130*220;ctx.fillStyle='#f87171';ctx.fillRect(X0,352,L,18);ctx.strokeStyle='#1c2433';ctx.lineWidth=1.5;ctx.strokeRect(X0,352,220,18);
+     line(X0+55/130*220,344,X0+55/130*220,378,'#2563eb',2,[3,3]);txt('25 °C',X0+55/130*220,392,{size:12,col:'#2563eb'});
+     txt(T('Sôi ở ','Boils at ')+f(d.bp,1)+' °C',cx,420,{size:14,bold:1});txt(d.bp<25?T('Khí ở 25 °C','Gas at 25 °C'):T('Lỏng ở 25 °C','Liquid at 25 °C'),cx,440,{size:14,col:d.bp<25?'#2563eb':'#b45309'});}
+  });},
+ read(s){const D=ISOD[s.f];
+  return row(T('Chất thứ nhất','First substance'),D[0].n)+row(T('Chất thứ hai','Second substance'),D[1].n)+row(T('Nhiệt độ sôi','Boiling points'),f(D[0].bp,1)+' °C | '+f(D[1].bp,1)+' °C')+
+   verdict(s.f===1?T('Etanol có nhóm –OH nên phản ứng với natri và tan trong nước; đimetyl ete thì không','Ethanol has an –OH group, so it reacts with sodium and dissolves in water; dimethyl ether does not'):T('Butan là mạch thẳng, isobutan có nhánh: cùng công thức nhưng nhiệt độ sôi khác nhau','Butane is a straight chain and isobutane is branched: same formula, different boiling points'));},
+ qs:[T('Vẽ thêm một cấu tạo khác của C₄H₁₀. Có bao nhiêu đồng phân tất cả?','Draw another structure of C₄H₁₀. How many isomers are there in total?'),T('Vì sao etanol là chất lỏng còn đimetyl ete là chất khí dù cùng khối lượng mol?','Why is ethanol a liquid while dimethyl ether is a gas despite the same molar mass?'),T('Natri phản ứng với nhóm nào trong phân tử etanol?','Which group of ethanol does sodium react with?')],
+ concl:T('Đồng phân là những chất có cùng công thức phân tử nhưng cấu tạo khác nhau, nên tính chất vật lí và hóa học khác nhau. Tính chất của chất hữu cơ phụ thuộc vào thành phần và cả cách sắp xếp các nguyên tử trong phân tử.','Isomers share a molecular formula but have different structures, so their physical and chemical properties differ. The properties of an organic compound depend on its atoms and on how they are arranged.')}
+];
+
+/* ---------- dữ liệu phụ cho các bài hữu cơ ---------- */
+
+/* ---------- hình "Trong thực tế" ---------- */
+const FLASK=c=>`<path d="M68 10h24M72 10v28L44 84q-4 10 6 10h60q10 0 6-10L88 38V10" fill="#fff"/><path d="M52 70h56l8 14q3 7-5 7H49q-8 0-5-7z" fill="${c}" stroke="none"/>`;
+const DROP=c=>`<path d="M80 10C62 40 54 52 54 64a26 26 0 0052 0C106 52 98 40 80 10z" fill="${c}"/>`;
+const FLAME=`<path d="M80 8c4 18 26 30 26 52a26 26 0 01-52 0c0-12 8-18 12-28 4 8 8 10 10 12 0-14-2-22 4-36z" fill="#f59e0b"/><path d="M80 50c3 10 12 14 12 26a12 12 0 01-24 0c0-8 6-12 12-26z" fill="#fde047" stroke="none"/>`;
+const ATOMIC=`<circle cx="80" cy="50" r="7" fill="#dc2626" stroke="none"/><ellipse cx="80" cy="50" rx="46" ry="16"/><ellipse cx="80" cy="50" rx="46" ry="16" transform="rotate(60 80 50)"/><ellipse cx="80" cy="50" rx="46" ry="16" transform="rotate(120 80 50)"/>`;
+const BOTTLE=c=>`<path d="M72 8h16v22q14 10 14 26v34H58V56q0-16 14-26z" fill="#fff"/><path d="M58 60h44v30H58z" fill="${c}" stroke="none"/>`;
+const JAR=c=>`<path d="M50 20h60v70H50z" fill="#fff"/><path d="M52 42h56v46H52z" fill="${c}" stroke="none"/><circle cx="70" cy="60" r="4"/><circle cx="92" cy="72" r="5"/><circle cx="84" cy="50" r="3"/>`;
+const REAL={
+ nguyentu:[[T('Bảng tuần hoàn','The periodic table'),T('Các nguyên tố xếp theo số proton tăng dần: số proton chính là số thứ tự của nguyên tố.','Elements are ordered by increasing number of protons: the proton count is the element number.'),sv(ATOMIC)],
+  [T('Đèn neon','Neon lights'),T('Khí neon bị kích thích phát sáng đỏ cam khi electron chuyển giữa các lớp.','Excited neon gas glows orange-red as electrons move between shells.'),sv(`<rect x="22" y="38" width="116" height="26" rx="13" fill="#fb923c"/>${tx(80,56,'Ne',14,'#fff')}`)],
+  [T('Muối ăn','Table salt'),T('Natri mất 1 electron thành Na⁺, clo nhận 1 electron thành Cl⁻; hai ion hút nhau tạo muối ăn.','Sodium loses an electron to become Na⁺ and chlorine gains one to become Cl⁻; the ions attract to form salt.'),sv(`<circle cx="52" cy="50" r="24" fill="#e9d5ff"/><circle cx="108" cy="50" r="30" fill="#bbf7d0"/>${tx(52,55,'Na⁺',14)}${tx(108,55,'Cl⁻',14)}`)]],
+ ph:[[T('Giấy quỳ tím','Litmus paper'),T('Nhúng giấy quỳ vào dung dịch: đỏ là axit, xanh là bazơ, tím là trung tính.','Dip litmus paper in a solution: red means acid, blue means base, purple means neutral.'),sv(`<rect x="34" y="30" width="26" height="60" fill="#e11d48"/><rect x="67" y="30" width="26" height="60" fill="#7c3aed"/><rect x="100" y="30" width="26" height="60" fill="#3b5bdb"/>`)],
+  [T('Đất trồng','Garden soil'),T('Mỗi loại cây thích hợp một độ pH đất; đất chua thường được bón vôi để tăng pH.','Each plant likes its own soil pH; acidic soil is often limed to raise the pH.'),sv(`<path d="M20 78q60-20 120 0v14H20z" fill="#a16207"/><path d="M80 78V40M80 56q-16-4-20-20 16 0 20 20zM80 50q16-4 20-20-16 0-20 20z" fill="#4ade80"/>`)],
+  [T('Dạ dày','The stomach'),T('Dịch vị có pH khoảng 1,5–3,5; thuốc đau dạ dày chứa bazơ yếu để trung hòa bớt axit.','Gastric juice has a pH of about 1.5–3.5; stomach medicine contains a weak base to neutralise some acid.'),sv(DROP('#fb7185')+tx(80,70,'pH 2',12,'#fff'))]],
+ trunghoa:[[T('Thuốc đau dạ dày','Antacid tablets'),T('Thuốc chứa Mg(OH)₂ hoặc Al(OH)₃ trung hòa axit HCl dư trong dạ dày.','Tablets with Mg(OH)₂ or Al(OH)₃ neutralise the excess HCl in the stomach.'),sv(`<circle cx="60" cy="50" r="26" fill="#fff"/><circle cx="104" cy="56" r="22" fill="#e0f2fe"/><path d="M42 50h36" />`)],
+  [T('Bón vôi cải tạo đất','Liming soil'),T('Đất chua được rắc vôi (bazơ) để trung hòa axit và đưa pH về mức thích hợp.','Acid soil is limed (a base) to neutralise the acid and bring the pH to a suitable level.'),sv(`<path d="M16 76q40-24 128 0v16H16z" fill="#a16207"/><path d="M40 70h8M70 64h8M100 70h8" stroke="#fff"/>`)],
+  [T('Xử lý nước thải','Treating waste water'),T('Nước thải có tính axit được trung hòa bằng bazơ trước khi thải ra môi trường.','Acidic waste water is neutralised with a base before it is released.'),sv(FLASK('#a7f3d0'))]],
+ kimloai:[[T('Mạ kẽm chống gỉ','Zinc plating'),T('Kẽm hoạt động hơn sắt nên bị ăn mòn trước, bảo vệ lớp sắt bên trong.','Zinc is more reactive than iron, so it corrodes first and protects the iron inside.'),sv(`<rect x="30" y="40" width="100" height="20" rx="4" fill="#cbd5e1"/><rect x="34" y="44" width="92" height="12" rx="3" fill="#6b7280"/>${tx(80,82,'Zn',12)}`)],
+  [T('Pin điện hóa','Electrochemical cells'),T('Hai kim loại có độ hoạt động khác nhau nhúng trong dung dịch tạo ra dòng điện.','Two metals of different reactivity dipped in a solution produce an electric current.'),sv(`<rect x="52" y="30" width="56" height="50" rx="6" fill="#fff"/><rect x="72" y="22" width="16" height="8" fill="#1c2433"/>${tx(80,62,'+  −',16)}`)],
+  [T('Tráng bạc','Silvering'),T('Đồng đẩy bạc ra khỏi dung dịch AgNO₃, phủ lớp bạc sáng lên bề mặt.','Copper displaces silver from AgNO₃ solution and leaves a shiny silver layer.'),sv(`<circle cx="80" cy="52" r="32" fill="#e5e7eb"/><path d="M62 40q10-12 26-8" stroke="#fff"/>`)]],
+ tocdo:[[T('Tủ lạnh bảo quản thức ăn','Fridge food storage'),T('Nhiệt độ thấp làm các phản ứng làm hỏng thức ăn xảy ra chậm lại.','Low temperature slows the reactions that spoil food.'),sv(`<rect x="52" y="10" width="56" height="82" rx="6" fill="#bae6fd"/><path d="M52 40h56M60 22v8M60 52v12"/>`)],
+  [T('Men tiêu hóa','Digestive enzymes'),T('Enzim là chất xúc tác sinh học giúp thức ăn được tiêu hóa nhanh.','Enzymes are biological catalysts that help food digest quickly.'),sv(`<circle cx="60" cy="52" r="22" fill="#fde68a"/><circle cx="104" cy="52" r="16" fill="#fca5a5"/>`)],
+  [T('Xúc tác khí thải ô tô','Car exhaust catalyst'),T('Chất xúc tác (Pt, Pd) giúp biến khí độc CO, NOx thành khí ít độc nhanh hơn.','A catalyst (Pt, Pd) turns toxic CO and NOx into less harmful gases faster.'),sv(`<rect x="24" y="44" width="100" height="26" rx="8" fill="#cbd5e1"/><path d="M124 56h24"/>${tx(70,62,'Pt',12)}`)]],
+ canbang:[[T('Bảo toàn khối lượng','Conservation of mass'),T('Số nguyên tử mỗi nguyên tố không đổi trước và sau phản ứng nên khối lượng được bảo toàn.','The atoms of each element do not change in a reaction, so mass is conserved.'),sv(`<path d="M30 40h100M80 40v44M60 88h40"/><rect x="30" y="44" width="30" height="18" fill="#bfdbfe"/><rect x="100" y="44" width="30" height="18" fill="#fed7aa"/>`)],
+  [T('Công thức nấu ăn','A cooking recipe'),T('Cần đúng tỉ lệ nguyên liệu mới thu được món ăn mong muốn, như hệ số trong phương trình.','You need the right ratio of ingredients, like the coefficients in an equation.'),sv(`<path d="M34 54h92q-6 30-46 30T34 54z" fill="#fde68a"/>${tx(80,48,'2 + 1',14)}`)],
+  [T('Luyện gang thép','Making iron and steel'),T('Trong lò cao, CO khử Fe₂O₃ thành Fe theo phương trình đã cân bằng.','In a blast furnace CO reduces Fe₂O₃ to Fe, following a balanced equation.'),sv(`<path d="M46 90V30l14-16h40l14 16v60z" fill="#e2e8f0"/><path d="M64 90q16-30 32 0z" fill="#f97316"/>`)]],
+ ankan:[[T('Khí gas nấu ăn','Cooking gas'),T('Gas gồm propan và butan, là các ankan thể khí được nén thành lỏng trong bình.','Cooking gas is propane and butane, gaseous alkanes compressed into liquid in the cylinder.'),sv(BOTTLE('#fca5a5')+tx(80,78,'C₃H₈',11))],
+  [T('Xăng dầu','Petrol'),T('Xăng chứa nhiều ankan mạch dài hơn (khoảng C₅–C₁₀) nên ở thể lỏng.','Petrol contains longer alkanes (about C₅–C₁₀), so it is a liquid.'),sv(DROP('#fbbf24')+tx(80,68,'C₈H₁₈',11))],
+  [T('Nến và sáp','Candles and wax'),T('Sáp nến là hỗn hợp các ankan rất dài (khoảng C₂₀–C₃₀) nên ở thể rắn.','Candle wax is a mixture of very long alkanes (about C₂₀–C₃₀), so it is solid.'),sv(`<rect x="62" y="42" width="36" height="48" fill="#fef9c3"/><path d="M80 42v-8"/><path d="M80 12c6 8 10 12 0 22-10-10-6-14 0-22z" fill="#f59e0b"/>`)]],
+ chay:[[T('Bếp gas','Gas stove'),T('Khí gas cháy tỏa nhiều nhiệt, tạo ra CO₂ và hơi nước.','Gas burns and releases a lot of heat, producing CO₂ and water vapour.'),sv(FLAME)],
+  [T('Hàn cắt kim loại','Welding and cutting'),T('Axetilen cháy trong oxi cho ngọn lửa rất nóng (khoảng 3000 °C).','Acetylene burning in oxygen gives a very hot flame (about 3000 °C).'),sv(`<path d="M30 70h60"/><path d="M90 70c14-6 22-6 40 0-18 6-26 6-40 0z" fill="#60a5fa"/>${tx(60,50,'C₂H₂ + O₂',11)}`)],
+  [T('Thiếu oxi rất nguy hiểm','Too little oxygen is dangerous'),T('Cháy thiếu oxi sinh khí CO độc, vì vậy phải thông gió khi dùng bếp.','Burning with too little oxygen makes toxic CO, so always ventilate when cooking.'),sv(`<rect x="44" y="14" width="72" height="72" rx="4" fill="#fff"/><path d="M80 14v72M44 50h72"/>`)]],
+ lienket:[[T('Làm chín trái cây','Ripening fruit'),T('Etilen là hoóc môn thực vật giúp quả mau chín.','Ethylene is a plant hormone that ripens fruit.'),sv(`<circle cx="80" cy="56" r="30" fill="#fca5a5"/><path d="M80 26q4-14 16-14"/>`)],
+  [T('Nhựa PE','PE plastic'),T('Etilen trùng hợp thành polietilen (PE) dùng làm túi nilon, chai nhựa.','Ethylene polymerises into polyethylene (PE) for plastic bags and bottles.'),sv(`<path d="M46 28h68l8 62H38z" fill="#e0f2fe"/><path d="M62 28q18-14 36 0"/>`)],
+  [T('Đèn xì axetilen','Acetylene torch'),T('Axetilen có liên kết ba, cháy tỏa rất nhiều nhiệt nên dùng hàn cắt kim loại.','Acetylene has a triple bond and burns very hot, so it is used for welding and cutting.'),sv(FLAME)]],
+ doruou:[[T('Nhãn chai rượu','Drink labels'),T('Số độ trên nhãn cho biết số mL etanol nguyên chất trong 100 mL rượu.','The degree on the label is the mL of pure ethanol in every 100 mL of the drink.'),sv(BOTTLE('#fbbf24')+tx(80,82,'40°',12))],
+  [T('Cồn sát khuẩn','Disinfectant alcohol'),T('Cồn 70° diệt khuẩn tốt hơn cồn 99° vì thấm sâu vào tế bào vi khuẩn.','70° alcohol kills germs better than 99° because it soaks into bacteria cells.'),sv(BOTTLE('#bae6fd')+tx(80,82,'70°',12))],
+  [T('Rượu bia hại sức khỏe','Alcohol harms health'),T('Etanol ảnh hưởng thần kinh và gan; không uống rượu bia khi lái xe.','Ethanol affects the nervous system and liver; never drink and drive.'),sv(`<circle cx="80" cy="50" r="34" fill="#fee2e2"/><path d="M56 74L104 26"/>`)]],
+ lenmen:[[T('Làm bánh mì','Baking bread'),T('Men sinh khí CO₂ làm bột nở xốp.','Yeast releases CO₂ that makes dough rise and turn fluffy.'),sv(`<path d="M30 70q0-36 50-36t50 36z" fill="#fcd34d"/><path d="M60 52h8M84 46h8M100 56h8"/>`)],
+  [T('Nấu rượu, ủ bia','Brewing'),T('Nấm men chuyển đường thành etanol và CO₂.','Yeast converts sugar into ethanol and CO₂.'),sv(JAR('#fde68a'))],
+  [T('Làm giấm','Making vinegar'),T('Etanol bị men giấm oxi hóa thành axit axetic.','Vinegar bacteria oxidise ethanol into acetic acid.'),sv(BOTTLE('#fde68a')+tx(80,82,'CH₃COOH',9))]],
+ dongphan:[[T('Cùng công thức, khác chất','Same formula, different substances'),T('Etanol (lỏng, tan trong nước) và đimetyl ete (khí) đều là C₂H₆O.','Ethanol (a liquid that dissolves in water) and dimethyl ether (a gas) are both C₂H₆O.'),sv(FLASK('#fde68a')+tx(80,98,'C₂H₆O',10))],
+  [T('Xăng chống nổ','Anti-knock petrol'),T('Isooctan phân nhánh chống nổ tốt, là chuẩn của chỉ số octan trong xăng.','Branched isooctane resists knocking well and defines the octane rating of petrol.'),sv(DROP('#fbbf24')+tx(80,68,'98',16))],
+  [T('Bình gas','Gas cylinder'),T('Butan và isobutan đều có trong bình gas nấu ăn.','Butane and isobutane are both found in cooking gas cylinders.'),sv(BOTTLE('#fca5a5')+tx(80,78,'C₄H₁₀',11))]]
+};
+
+/* ---------- khung ứng dụng ---------- */
+let t0=Date.now(),cur=null,S={},paused=false,last=0,lastRead='';
+const $=id=>document.getElementById(id);
+function buildNav(){const nav=$('nav');nav.querySelectorAll('.grp,:scope>button').forEach(e=>e.remove());for(const g in GROUPS){const d=document.createElement('div');d.className='grp';d.innerHTML=`<i style="background:${GROUPS[g][1]}"></i>${tr(GROUPS[g][0])}`;nav.appendChild(d);
+  LESSONS.filter(l=>l.g===g).forEach(l=>{const b=document.createElement('button');b.textContent=tr(l.title);b.dataset.id=l.id;b.onclick=()=>open(l.id);nav.appendChild(b);});}}
+const fx=t=>String(t).replace(/F_A/g,'F<sub>A</sub>').replace(/(Ác-si-mét|Len-xơ|Jun-Len-xơ)/g,'<span style="white-space:nowrap">$1</span>');
+function mobNav(){
+  const mt=$('mtabs');if(!mt.children.length){for(const g in GROUPS){const b=document.createElement('button');b.dataset.g=g;b.style.setProperty('--gc',GROUPS[g][1]);b.innerHTML=`<i style="background:${GROUPS[g][1]}"></i>${LANG==='vi'?GROUPS[g][0].replace(' học',''):tr(GROUPS[g][0])}`;
+    b.onclick=()=>{if(cur.g!==g){open(LESSONS.find(l=>l.g===g).id);scrollTo(0,0);}};mt.appendChild(b);}}
+  [...mt.children].forEach(b=>b.classList.toggle('gon',b.dataset.g===cur.g));
+  const mr=$('mrow');mr.innerHTML='';
+  LESSONS.filter(l=>l.g===cur.g).forEach(l=>{const b=document.createElement('button');b.textContent=tr(l.title);b.dataset.id=l.id;b.className=(l.id===cur.id?'on ':'')+(seen.includes(l.id)?'done':'');b.onclick=()=>{open(l.id);scrollTo(0,0);};mr.appendChild(b);});
+  const on=mr.querySelector('.on');if(on)mr.scrollLeft=on.offsetLeft-mr.clientWidth/2+on.offsetWidth/2;}
+function open(id,keep){cur=LESSONS.find(l=>l.id===id)||LESSONS[0];if(!keep){S={};t0=Date.now();cur.ctl.forEach(c=>{if(c.k)S[c.k]=c.v;});cur.init(S);}
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===cur.id));
+  const col=GROUPS[cur.g][1];document.documentElement.style.setProperty('--acc',col);
+  $('tag').textContent=tr(GROUPS[cur.g][0])+' · '+tr(cur.grade);$('tag').style.background=col;$('title').innerHTML=fx(tr(cur.title));$('goal').innerHTML=fx(tr(cur.goal));
+  $('qs').innerHTML=cur.qs.map(q=>`<li>${fx(tr(q))}</li>`).join('');$('concl').innerHTML=fx(tr(cur.concl));if(!keep)$('det').open=false;
+  $('chal').innerHTML=fx(tr(cur.qs[0]||''));
+  $('real').innerHTML=tr((REAL[cur.id]||[]).map(r=>`<figure>${r[2]}<figcaption><b>${r[0]}</b>${r[1]}</figcaption></figure>`).join(''));
+  const box=$('ctl');box.innerHTML='';
+  cur.ctl.forEach(c=>{const d=document.createElement('div');d.className='ctl';
+    if(c.type==='button'){const b=document.createElement('button');b.className='btn';b.style.width='100%';b.textContent=tr(c.label);b.onclick=()=>c.act.call(cur,S);d.appendChild(b);}
+    else if(c.type==='select'){d.innerHTML=`<label>${tr(c.label)}</label>`;const sel=document.createElement('select');c.opts.forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=tr(o[1]);sel.appendChild(op);});sel.value=S[c.k]!==undefined?S[c.k]:c.v;
+      sel.onchange=()=>{S[c.k]=typeof c.v==='number'?Number(sel.value):sel.value;};d.appendChild(sel);}
+    else{const lb=document.createElement('label'),out=document.createElement('output');lb.append(tr(c.label),out);const inp=document.createElement('input');inp.type='range';inp.min=c.min;inp.max=c.max;inp.step=c.step;inp.value=S[c.k]!==undefined?S[c.k]:c.v;
+      const show=()=>out.textContent=f(S[c.k],c.d||0)+' '+tr(c.u);inp.oninput=()=>{S[c.k]=Number(inp.value);show();};show();d.append(lb,inp);}
+    box.appendChild(d);});
+  mobNav();{const on=$('nav').querySelector('button.on');const nv=$('nav');if(on&&nv.scrollHeight>nv.clientHeight+4&&innerWidth>760)nv.scrollTop=on.offsetTop-nv.clientHeight/2;}setNavH();
+  {const i=LESSONS.indexOf(cur),p=LESSONS[i-1],n=LESSONS[i+1],pb=$('prev'),nb=$('next');
+    pb.disabled=!p;pb.textContent=p?'← '+tr(p.title):'';pb.style.visibility=p?'':'hidden';pb.onclick=()=>{if(p){open(p.id);scrollTo(0,0);}};
+    nb.disabled=!n;nb.textContent=n?tr(n.title)+' →':'';nb.style.visibility=n?'':'hidden';nb.onclick=()=>{if(n){open(n.id);scrollTo(0,0);}};}
+  setTab(keep?document.querySelector('main').dataset.tab||'lab':'lab');
+  try{history.replaceState(null,'','#'+cur.id);}catch(e){}
+  lastRead='';}
+function fit(){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;TK=r.width<520?1.3:1;const w=Math.max(100,Math.round(r.width*dpr));if(cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W);}scale=cv.width/W;}
+function frame(ts){const dt=paused?0:Math.min(.05,(ts-last)/1000||0);last=ts;fit();ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,H);
+  cur.draw(S,dt);const h=cur.read(S);if(h!==lastRead){$('read').innerHTML=tr(h);lastRead=h;}requestAnimationFrame(frame);}
+const setPause=()=>{$('pause').textContent=tr(paused?'▶ Chạy tiếp':'⏸ Tạm dừng');};
+$('pause').onclick=()=>{paused=!paused;setPause();};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();};
+if(!document.fullscreenEnabled)$('full').style.display='none';
+const setFull=()=>{$('full').textContent=tr(document.fullscreenElement?'✕ Thoát trình chiếu':'⛶ Trình chiếu');};
+document.addEventListener('fullscreenchange',setFull);
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(cur&&id!==cur.id)open(id);});
+let seen=[];try{seen=JSON.parse(localStorage.getItem('hhdh-seen')||'[]')}catch(e){}
+function markSeen(add){if(add&&cur&&!seen.includes(cur.id)){seen.push(cur.id);try{localStorage.setItem('hhdh-seen',JSON.stringify(seen))}catch(e){}}
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('done',seen.includes(b.dataset.id)));
+  $('prog').innerHTML=(LANG==='vi'?'Đã khám phá <b>':'Explored <b>')+seen.length+'/'+LESSONS.length+(LANG==='vi'?'</b> bài':'</b> lessons')+'<i><b style="width:'+Math.round(100*seen.length/LESSONS.length)+'%"></b></i>';}
+setInterval(()=>{if(cur&&!seen.includes(cur.id)&&!document.hidden&&Date.now()-t0>8000)markSeen(true);},1000);
+const SEG={lab:['Thí nghiệm','Experiment'],real:['Thực tế','Real life'],qa:['Câu hỏi','Questions']};
+function setTab(t){document.querySelector('main').dataset.tab=t;[...$('seg').children].forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===t);b.textContent=SEG[b.dataset.tab][LANG==='vi'?0:1];});}
+$('seg').onclick=e=>{const t=e.target.dataset.tab;if(t){setTab(t);scrollTo(0,0);}};
+function setNavH(){document.documentElement.style.setProperty('--navh',$('nav').offsetHeight+'px');}
+window.addEventListener('resize',setNavH);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();else if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click();});
+function applyStatic(){document.documentElement.lang=LANG;document.title=LANG==='vi'?'Hóa học dễ hiểu – THCS':'Chemistry Made Easy – Middle School';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr(e.dataset.t);});setPause();setFull();
+  const lab=LANG==='vi'?'Switch to English':'Chuyển sang tiếng Việt';[$('lang'),$('lang2')].forEach(b=>{b.textContent=LANG==='vi'?'🌐 English':'🌐 Tiếng Việt';b.setAttribute('aria-label',lab);b.title=lab;});}
+function setLang(l){LANG=l;try{localStorage.setItem('hhdh-lang',l);}catch(e){}TC.clear();applyStatic();buildNav();$('mtabs').innerHTML='';open(cur.id,true);markSeen(false);}
+$('lang').onclick=$('lang2').onclick=()=>setLang(LANG==='vi'?'en':'vi');
+buildKeys();applyStatic();buildNav();setNavH();open(location.hash.slice(1));markSeen(false);requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>
