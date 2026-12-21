@@ -275,6 +275,28 @@ const ISOM=(()=>{const mk=fn=>{const A=[],B=[];fn(A,B);return{A,B};},add=(A,s,x,
 const ISOD=[[{n:T('Butan','Butane'),st:'CH₃–CH₂–CH₂–CH₃',bp:-0.5,na:0},{n:T('Isobutan','Isobutane'),st:'(CH₃)₂CH–CH₃',bp:-11.7,na:0}],
             [{n:T('Rượu etylic (etanol)','Ethyl alcohol (ethanol)'),st:'CH₃–CH₂–OH',bp:78.4,na:1},{n:T('Đimetyl ete','Dimethyl ether'),st:'CH₃–O–CH₃',bp:-24,na:0}]];
 
+const EL2=EL.concat([['K','Kali','Potassium'],['Ca','Canxi','Calcium']]);EL2.slice(18).forEach(e=>T(e[1],e[2]));
+const ETYPE=z=>[2,10,18].includes(z)?2:([3,4,11,12,13,19,20].includes(z)?0:([5,14].includes(z)?3:1));
+const PAIRS=[{n:'NaCl',ion:1,A:['Na','#a855f7',1],B:['Cl','#22c55e',7],need:1},{n:'MgO',ion:1,A:['Mg','#94a3b8',2],B:['O','#ef4444',6],need:2},{n:'H₂',ion:0,A:['H','#94a3b8',1],B:['H','#94a3b8',1],b:1},{n:'O₂',ion:0,A:['O','#ef4444',6],B:['O','#ef4444',6],b:2}];
+const ELS=[{n:T('HCl (axit mạnh)','HCl (strong acid)'),c:'H⁺',a:'Cl⁻',deg:1,ch:1},{n:T('CH₃COOH (axit yếu)','CH₃COOH (weak acid)'),c:'H⁺',a:'CH₃COO⁻',deg:.06,ch:1},{n:T('NaOH (bazơ mạnh)','NaOH (strong base)'),c:'Na⁺',a:'OH⁻',deg:1,ch:1},{n:T('NaCl (muối ăn)','NaCl (table salt)'),c:'Na⁺',a:'Cl⁻',deg:1,ch:1},{n:T('CuSO₄ (muối đồng)','CuSO₄ (copper salt)'),c:'Cu²⁺',a:'SO₄²⁻',deg:1,ch:2},{n:T('Saccarozơ (đường)','Sucrose (sugar)'),c:null,a:null,deg:0,ch:0},{n:T('Etanol (rượu)','Ethanol (alcohol)'),c:null,a:null,deg:0,ch:0}];
+const SOLU=t=>{const X=[0,20,40,60,80,100],Y=[13,32,64,110,169,246];for(let i=1;i<6;i++)if(t<=X[i])return Y[i-1]+(Y[i]-Y[i-1])*(t-X[i-1])/(X[i]-X[i-1]);return Y[5];};
+const OXI=[{n:'CO₂',t:T('oxit axit','acidic oxide'),k:'ax',gas:1,ph:f=>7-1.6*f,eq:'CO₂ + H₂O ⇌ H₂CO₃'},{n:'SO₂',t:T('oxit axit','acidic oxide'),k:'ax',gas:1,ph:f=>7-4.6*f,eq:'SO₂ + H₂O → H₂SO₃'},
+ {n:'CaO',t:T('oxit bazơ','basic oxide'),k:'bz',ph:f=>7+5*f,eq:'CaO + H₂O → Ca(OH)₂',col:'#f1f5f9',rem:.25},{n:'Na₂O',t:T('oxit bazơ','basic oxide'),k:'bz',ph:f=>7+6.3*f,eq:'Na₂O + H₂O → 2NaOH',col:'#fef9c3',rem:.25},
+ {n:'CuO',t:T('oxit bazơ','basic oxide'),k:'kt',ph:f=>7,eq:'CuO + H₂O → '+T('không phản ứng','no reaction'),col:'#1f2937',rem:1}];
+const ESTER=s=>({xeq:(4*(1+s.r)-Math.sqrt(16*(1+s.r)*(1+s.r)-48*s.r))/6,k:.004*Math.pow(2,(s.Tp-40)/10)*(s.cat?10:1)});
+const SAPO=s=>Math.min(1,s.na/13.5)*(1-Math.exp(-.02*Math.pow(2,(s.Tp-60)/10)*s.tm));
+const CARB=[{n:T('Glucozơ','Glucose'),f:'C₆H₁₂O₆',cls:T('Monosaccarit','Monosaccharide'),v:T('Glucozơ có nhóm –CHO nên tráng bạc được','Glucose has an –CHO group, so it gives the silver mirror')},
+ {n:T('Saccarozơ','Sucrose'),f:'C₁₂H₂₂O₁₁',cls:T('Đisaccarit','Disaccharide'),v:T('Saccarozơ không tráng bạc nhưng thủy phân cho glucozơ và fructozơ','Sucrose gives no mirror but hydrolyses to glucose and fructose')},
+ {n:T('Tinh bột','Starch'),f:'(C₆H₁₀O₅)ₙ',cls:T('Polisaccarit','Polysaccharide'),v:T('Tinh bột hóa xanh tím với iot và thủy phân thành glucozơ','Starch turns blue-black with iodine and hydrolyses to glucose')}];
+const CARBR=s=>{const sub=s.sub,t=s.test,mir=T('Có lớp bạc sáng bám thành ống nghiệm','A shiny silver layer coats the tube');let mirror=0,blue=0,at=0,pos=0,msg=T('Không có hiện tượng','Nothing happens');
+ if(t===0){if(sub===0){mirror=1;pos=1;msg=mir;}}
+ else if(t===1){if(sub===2){blue=1;pos=1;msg=T('Dung dịch hóa xanh tím','The solution turns blue-black');}else msg=T('Không đổi màu (vẫn vàng nâu của iot)','No change (still the brown-yellow of iodine)');}
+ else{mirror=1;pos=1;if(sub===0){msg=mir;}else if(sub===1){at=.4;msg=T('Thủy phân thành glucozơ và fructozơ rồi tráng bạc','Hydrolysis gives glucose and fructose, then the silver mirror');}else{at=.6;msg=T('Tinh bột thủy phân thành glucozơ rồi tráng bạc','Starch hydrolyses to glucose, then gives the silver mirror');}}
+ return{mirror,blue,at,pos,msg};};
+const POLY=[{n:T('Etilen CH₂=CH₂','Ethylene CH₂=CH₂'),pn:T('Polietilen (PE)','Polyethylene (PE)'),eq:'n CH₂=CH₂ → (–CH₂–CH₂–)ₙ',m:'CH₂=CH₂',u:'–CH₂–CH₂–',M:28,col:'#bfdbfe'},
+ {n:T('Propilen CH₂=CH–CH₃','Propylene CH₂=CH–CH₃'),pn:T('Polipropilen (PP)','Polypropylene (PP)'),eq:'n CH₂=CH–CH₃ → (–CH₂–CH(CH₃)–)ₙ',m:'CH₂=CHCH₃',u:'–CH₂–CH(CH₃)–',M:42,col:'#bbf7d0'},
+ {n:T('Vinyl clorua CH₂=CHCl','Vinyl chloride CH₂=CHCl'),pn:T('Poli(vinyl clorua) (PVC)','Polyvinyl chloride (PVC)'),eq:'n CH₂=CHCl → (–CH₂–CHCl–)ₙ',m:'CH₂=CHCl',u:'–CH₂–CHCl–',M:62.5,col:'#fecaca'}];
+const FRAC=[{n:T('Khí đốt','Gas'),lo:20,hi:40,col:'#93c5fd',r:'< 40 °C'},{n:T('Xăng','Petrol'),lo:40,hi:180,col:'#fcd34d',r:'40–180 °C'},{n:T('Dầu hỏa','Kerosene'),lo:180,hi:250,col:'#fdba74',r:'180–250 °C'},{n:T('Dầu diesel','Diesel'),lo:250,hi:350,col:'#fb923c',r:'250–350 °C'},{n:T('Mazut','Fuel oil'),lo:350,hi:400,col:'#78350f',r:'> 350 °C'}];
 const LESSONS=[
 /* 1. Cấu tạo nguyên tử */
 {id:'nguyentu',g:'vo',title:T('Cấu tạo nguyên tử','Atomic Structure'),grade:T('Lớp 8','Grade 8'),
@@ -550,10 +572,255 @@ const LESSONS=[
   return row(T('Chất thứ nhất','First substance'),D[0].n)+row(T('Chất thứ hai','Second substance'),D[1].n)+row(T('Nhiệt độ sôi','Boiling points'),f(D[0].bp,1)+' °C | '+f(D[1].bp,1)+' °C')+
    verdict(s.f===1?T('Etanol có nhóm –OH nên phản ứng với natri và tan trong nước; đimetyl ete thì không','Ethanol has an –OH group, so it reacts with sodium and dissolves in water; dimethyl ether does not'):T('Butan là mạch thẳng, isobutan có nhánh: cùng công thức nhưng nhiệt độ sôi khác nhau','Butane is a straight chain and isobutane is branched: same formula, different boiling points'));},
  qs:[T('Vẽ thêm một cấu tạo khác của C₄H₁₀. Có bao nhiêu đồng phân tất cả?','Draw another structure of C₄H₁₀. How many isomers are there in total?'),T('Vì sao etanol là chất lỏng còn đimetyl ete là chất khí dù cùng khối lượng mol?','Why is ethanol a liquid while dimethyl ether is a gas despite the same molar mass?'),T('Natri phản ứng với nhóm nào trong phân tử etanol?','Which group of ethanol does sodium react with?')],
- concl:T('Đồng phân là những chất có cùng công thức phân tử nhưng cấu tạo khác nhau, nên tính chất vật lí và hóa học khác nhau. Tính chất của chất hữu cơ phụ thuộc vào thành phần và cả cách sắp xếp các nguyên tử trong phân tử.','Isomers share a molecular formula but have different structures, so their physical and chemical properties differ. The properties of an organic compound depend on its atoms and on how they are arranged.')}
-];
+ concl:T('Đồng phân là những chất có cùng công thức phân tử nhưng cấu tạo khác nhau, nên tính chất vật lí và hóa học khác nhau. Tính chất của chất hữu cơ phụ thuộc vào thành phần và cả cách sắp xếp các nguyên tử trong phân tử.','Isomers share a molecular formula but have different structures, so their physical and chemical properties differ. The properties of an organic compound depend on its atoms and on how they are arranged.')},
+/* ===== 13. Bảng tuần hoàn ===== */
+{id:'tuanhoan',g:'vo',title:T('Bảng tuần hoàn (20 nguyên tố đầu)','The Periodic Table (first 20 elements)'),grade:T('Lớp 8–9','Grades 8–9'),
+ goal:T('Chọn một nguyên tố để biết ô, chu kì, nhóm, loại nguyên tố và số electron lớp ngoài cùng.','Pick an element to see its cell, period, group, type and outer electrons.'),
+ ctl:[{k:'z',label:T('Số hiệu nguyên tử Z','Atomic number Z'),min:1,max:20,step:1,v:11,u:''}],
+ init(s){},
+ draw(s,dt){const z=s.z,CW=41,x0=40,y0=104,pos=q=>{if(q<=2)return[q===1?0:17,0];if(q<=10){const k=q-3;return[k<2?k:10+k,1];}if(q<=18){const k=q-11;return[k<2?k:10+k,2];}return[q-19,3];};
+  ['I','II'].forEach((g,i)=>txt(g,x0+i*CW+19,y0-18,{size:12,col:MUTE}));['III','IV','V','VI','VII','VIII'].forEach((g,i)=>txt(g,x0+(12+i)*CW+19,y0-18,{size:12,col:MUTE}));
+  for(let r=0;r<4;r++)txt(String(r+1),22,y0+r*46+19,{size:12,col:MUTE});txt(T('Chu kì','Period'),24,y0-18,{size:11,col:MUTE});
+  const FC=['#bfdbfe','#bbf7d0','#e9d5ff','#fde68a'];
+  for(let q=1;q<=20;q++){const p=pos(q),x=x0+p[0]*CW,y=y0+p[1]*46,sel=q===z;ctx.save();ctx.fillStyle=FC[ETYPE(q)];ctx.strokeStyle=sel?'#dc4a26':'#94a3b8';ctx.lineWidth=sel?4:1.2;ctx.beginPath();ctx.roundRect(x,y,38,38,6);ctx.fill();ctx.stroke();ctx.restore();
+   txt(EL2[q-1][0],x+19,y+22,{size:16,bold:1});txt(String(q),x+4,y+8,{size:9,align:'left',col:MUTE});}
+  const e=EL2[z-1],sh=shells(z),cx=330,cy=372;
+  txt(e[0],110,360,{size:60,bold:1});txt(e[1],110,414,{size:17,col:MUTE});
+  [18,32,46,60].forEach((r,i)=>{if(i<sh.length){ctx.save();ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.restore();
+   for(let j=0;j<sh[i];j++){const a=j*6.2832/sh[i]-1.5708;ctx.fillStyle=i===sh.length-1?'#dc2626':'#2563eb';ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,4.2,0,7);ctx.fill();}}});
+  ctx.fillStyle='#2563eb';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+  [[T('Kim loại','Metal'),0],[T('Phi kim','Non-metal'),1],[T('Khí hiếm','Noble gas'),2],[T('Á kim','Metalloid'),3]].forEach((l,i)=>{const x=470+(i%2)*160,y=345+Math.floor(i/2)*36;ctx.fillStyle=FC[l[1]];ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.2;ctx.fillRect(x,y-10,20,20);ctx.strokeRect(x,y-10,20,20);txt(l[0],x+28,y,{size:14,align:'left'});});
+  txt(T('Electron lớp ngoài cùng (đỏ)','Outer electrons (red)'),470,414,{size:13,align:'left',col:'#dc2626',bold:1});},
+ read(s){const z=s.z,e=EL2[z-1],sh=shells(z),val=sh[sh.length-1],grp=z===2?8:val;
+  return row(T('Nguyên tố','Element'),e[1]+' ('+e[0]+')')+row(T('Chu kì (số lớp electron)','Period (electron shells)'),sh.length)+row(T('Nhóm','Group'),['','I','II','III','IV','V','VI','VII','VIII'][grp])+
+   row(T('Loại','Type'),[T('Kim loại','Metal'),T('Phi kim','Non-metal'),T('Khí hiếm','Noble gas'),T('Á kim','Metalloid')][ETYPE(z)])+row(T('Electron lớp ngoài cùng','Outer electrons'),val)+
+   verdict(T('Cùng nhóm thì có cùng số electron lớp ngoài cùng nên tính chất hóa học tương tự','Elements in the same group have the same number of outer electrons, so similar chemistry'));},
+ qs:[T('Na, K cùng nhóm I: chúng có điểm chung gì về electron lớp ngoài cùng?','Na and K are both in group I: what do their outer electrons have in common?'),T('Số lớp electron của nguyên tử cho biết điều gì trong bảng tuần hoàn?','What does the number of electron shells tell you in the table?'),T('Vì sao các khí hiếm (He, Ne, Ar) rất ít tham gia phản ứng?','Why do noble gases (He, Ne, Ar) rarely react?')],
+ concl:T('Bảng tuần hoàn xếp nguyên tố theo số hiệu nguyên tử tăng dần. Số lớp electron cho biết chu kì, số electron lớp ngoài cùng cho biết nhóm. Các nguyên tố cùng nhóm có tính chất hóa học tương tự nhau.','The periodic table orders elements by atomic number. The number of shells gives the period and the number of outer electrons gives the group. Elements in a group behave similarly.')},
 
-/* ---------- dữ liệu phụ cho các bài hữu cơ ---------- */
+/* ===== 14. Liên kết hóa học ===== */
+{id:'lienkethh',g:'vo',title:T('Liên kết ion và liên kết cộng hóa trị','Ionic and Covalent Bonds'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Kéo thanh trượt để hai nguyên tử lại gần nhau và xem electron được cho – nhận hay dùng chung.','Slide to bring two atoms together and see electrons transferred or shared.'),
+ ctl:[{k:'pair',label:T('Chất','Substance'),type:'select',v:0,opts:[[0,'NaCl'],[1,'MgO'],[2,'H₂'],[3,'O₂']]},{k:'pr',label:T('Mức lại gần nhau','How close they get'),min:0,max:100,step:2,v:0,u:'%'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const P=PAIRS[s.pair],pg=s.pr/100,cy=235,R=62,d=P.ion?300-150*pg:300-210*pg,ca=[400-d/2,cy],cb=[400+d/2,cy],sp=(c,k)=>[c[0]+Math.cos(k*Math.PI/4)*R,c[1]+Math.sin(k*Math.PI/4)*R],
+  dot=(p,col)=>{ctx.fillStyle=col;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p[0],p[1],6,0,7);ctx.fill();ctx.stroke();},lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  [[ca,P.A],[cb,P.B]].forEach(a=>{ctx.save();ctx.fillStyle=a[1][1]+'66';ctx.strokeStyle='#1c2433';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(a[0][0],a[0][1],R,0,7);ctx.fill();ctx.stroke();ctx.restore();txt(a[1][0],a[0][0],a[0][1],{size:22,bold:1});});
+  const rest=(k0,face,n,c)=>{const dist=k=>Math.min(Math.abs(k-face),8-Math.abs(k-face)),ks=[0,1,2,3,4,5,6,7].filter(k=>!face2(k,P.ion,face)).sort((u,v)=>dist(v)-dist(u));return ks.slice(0,n);};
+  const face2=(k,ion,f)=>false;
+  if(P.ion){const need=P.need,don=need===1?[0]:[1,7],free=need===1?[4]:[3,5],t=clamp((pg-.4)/.4,0,1),exist=[0,1,2,3,4,5,6,7].filter(k=>!free.includes(k));
+   exist.forEach(k=>dot(sp(cb,k),'#2563eb'));don.forEach((k,j)=>dot(lerp(sp(ca,k),sp(cb,free[j]),t),'#f59e0b'));
+   if(t>.95){txt((need>1?need:'')+'+',ca[0],ca[1]-R-16,{size:22,bold:1,col:'#dc2626'});txt((need>1?need:'')+'−',cb[0],cb[1]-R-16,{size:22,bold:1,col:'#2563eb'});}}
+  else{const b=P.b,fa=b===1?[0]:[1,7],fb=b===1?[4]:[3,5],t=clamp((pg-.35)/.45,0,1);
+   const others=(c,face,n)=>{const ks=[0,1,2,3,4,5,6,7].filter(k=>!(face===0?fa:fb).includes(k)).sort((u,v)=>Math.min(Math.abs(v-face),8-Math.abs(v-face))-Math.min(Math.abs(u-face),8-Math.abs(u-face)));ks.slice(0,n).forEach(k=>dot(sp(c,k),'#2563eb'));};
+   others(ca,0,P.A[2]-b);others(cb,4,P.B[2]-b);
+   for(let j=0;j<b;j++){const yy=cy+(j-(b-1)/2)*26;dot(lerp(sp(ca,fa[j]),[394,yy],t),'#2563eb');dot(lerp(sp(cb,fb[j]),[406,yy],t),'#f59e0b');}}
+  txt(P.ion?T('Liên kết ion: nguyên tử cho electron, nguyên tử nhận electron','Ionic bond: one atom gives electrons, the other takes them'):T('Liên kết cộng hóa trị: hai nguyên tử dùng chung electron','Covalent bond: two atoms share electrons'),400,32,{size:16,bold:1});
+  txt(P.ion?(pg>.8?[T('Na⁺ + Cl⁻ → NaCl','Na⁺ + Cl⁻ → NaCl'),'Mg²⁺ + O²⁻ → MgO'][s.pair]:P.n):(pg>.8?(P.b===1?'H–H':'O=O'):P.n),400,432,{size:20,bold:1,col:'#0f9d6b'});},
+ read(s){const P=PAIRS[s.pair],pg=s.pr/100;
+  return row(T('Loại liên kết','Bond type'),P.ion?T('Liên kết ion','Ionic bond'):T('Liên kết cộng hóa trị','Covalent bond'))+(P.ion?row(T('Electron cho – nhận','Electrons transferred'),P.need):row(T('Số cặp electron dùng chung','Shared electron pairs'),P.b))+
+   row(T('Giữa các nguyên tố','Between'),P.ion?T('Kim loại và phi kim','A metal and a non-metal'):T('Hai phi kim','Two non-metals'))+
+   verdict(pg<.4?T('Kéo thanh trượt để hai nguyên tử lại gần nhau','Slide to bring the atoms closer'):(P.ion?T('Ion dương và ion âm hút nhau tạo hợp chất ion','Positive and negative ions attract and form an ionic compound'):T('Cặp electron chung giữ hai nguyên tử lại với nhau','The shared pairs hold the two atoms together')));},
+ qs:[T('Vì sao natri nhường electron còn clo nhận electron?','Why does sodium give up an electron while chlorine takes one?'),T('Phân tử O₂ có mấy cặp electron dùng chung? Đó là liên kết đơn hay đôi?','How many shared pairs does O₂ have? Is the bond single or double?'),T('Hợp chất ion (như NaCl) thường ở thể rắn hay khí ở nhiệt độ phòng?','Are ionic compounds such as NaCl usually solid or gas at room temperature?')],
+ concl:T('Khi kim loại gặp phi kim, kim loại nhường electron thành ion dương, phi kim nhận electron thành ion âm; hai ion hút nhau tạo liên kết ion. Khi hai phi kim gặp nhau, chúng dùng chung các cặp electron tạo liên kết cộng hóa trị. Cả hai cách đều giúp nguyên tử có lớp ngoài cùng bền vững (8 electron).','When a metal meets a non-metal, the metal loses electrons to form a positive ion and the non-metal gains them to form a negative ion; the ions attract in an ionic bond. Two non-metals share electron pairs in a covalent bond. Both give each atom a stable outer shell of 8 electrons.')},
+
+/* ===== 15. Dung dịch dẫn điện ===== */
+{id:'dienli',g:'vo',title:T('Sự điện li: dung dịch dẫn điện','Electrolytes: Conducting Solutions'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Hòa tan từng chất vào nước và xem bóng đèn để biết chất nào phân li thành ion.','Dissolve each substance in water and watch the bulb to see which ones form ions.'),
+ ctl:[{k:'sub',label:T('Chất tan','Solute'),type:'select',v:0,opts:ELS.map((x,i)=>[i,x.n])},{k:'N',label:T('Số phân tử hòa tan','Number of dissolved molecules'),min:4,max:16,step:1,v:8,u:''}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const X=ELS[s.sub],N=s.N,k=Math.round(N*X.deg),P=clamp(N*X.deg*X.ch/16*10,0,10);
+  line(330,118,330,70,'#64748b',3);line(330,70,376,70,'#64748b',3);line(470,118,470,70,'#64748b',3);line(470,70,424,70,'#64748b',3);bulb(400,70,P);
+  beaker(280,150,240,250,'rgba(190,220,245,.35)',.8);
+  ctx.save();ctx.fillStyle='#94a3b8';ctx.fillRect(326,118,8,200);ctx.fillRect(466,118,8,200);ctx.restore();
+  for(let i=0;i<k;i++){const x=300+((i*83)%200)+Math.sin(s.t*.9+i*1.3)*9,y=215+((i*57)%150)+Math.cos(s.t*.8+i)*9,x2=300+((i*61+37)%200)+Math.sin(s.t*.8+i*2.1)*9,y2=215+((i*79+23)%150)+Math.cos(s.t*.9+i*1.7)*9;
+   ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();txt('+',x,y+1,{size:13,bold:1,col:'#fff'});ctx.fillStyle='#2563eb';ctx.beginPath();ctx.arc(x2,y2,9,0,7);ctx.fill();txt('−',x2,y2+1,{size:13,bold:1,col:'#fff'});}
+  for(let i=0;i<N-k;i++){const x=306+((i*71+11)%190)+Math.sin(s.t*.7+i)*8,y=220+((i*47+19)%150)+Math.cos(s.t*.6+i*1.4)*8;ctx.fillStyle='#cbd5e1';ctx.strokeStyle='#64748b';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x-9,y-6,18,12,4);ctx.fill();ctx.stroke();}
+  txt(X.n,400,430,{size:15,bold:1,col:MUTE});
+  [['#ef4444',X.c?T('Ion dương ','Cation ')+X.c:''],['#2563eb',X.c?T('Ion âm ','Anion ')+X.a:''],['#cbd5e1',T('Phân tử chưa phân li','Undissociated molecule')]].forEach((l,i)=>{if(!l[1]&&i<2)return;ctx.fillStyle=l[0];ctx.beginPath();ctx.arc(34,160+i*28,8,0,7);ctx.fill();txt(l[1],50,160+i*28,{size:13,align:'left',col:MUTE});});},
+ read(s){const X=ELS[s.sub],P=clamp(s.N*X.deg*X.ch/16*10,0,10);
+  return row(T('Số cặp ion tạo ra','Ion pairs formed'),f(s.N*X.deg,1))+row(T('Bóng đèn','Bulb'),P>6?T('Sáng mạnh','Bright'):P>.2?T('Sáng yếu','Dim'):T('Không sáng','Off'))+
+   verdict(X.deg===0?T('Không phân li thành ion nên không dẫn điện (chất không điện li)','No ions form, so it does not conduct (a non-electrolyte)'):(X.deg<1?T('Chỉ phân li một phần nên dẫn điện yếu (chất điện li yếu)','Only partly ionised, so it conducts weakly (a weak electrolyte)'):T('Phân li hoàn toàn thành ion nên dẫn điện tốt (chất điện li mạnh)','Fully ionised, so it conducts well (a strong electrolyte)')));},
+ qs:[T('Vì sao nước đường không làm sáng bóng đèn còn nước muối thì có?','Why does sugar water not light the bulb while salt water does?'),T('Vì sao axit axetic dẫn điện yếu hơn HCl cùng nồng độ?','Why does acetic acid conduct less than HCl at the same concentration?'),T('Dung dịch CuSO₄ có ion mang điện tích 2+ và 2−: bóng đèn sáng thế nào?','CuSO₄ gives ions with charges 2+ and 2−: how does that affect the bulb?')],
+ concl:T('Axit, bazơ và muối tan trong nước phân li thành các ion nên dung dịch dẫn điện. Chất điện li mạnh phân li hoàn toàn, chất điện li yếu chỉ phân li một phần. Đường và etanol không phân li nên dung dịch không dẫn điện.','Acids, bases and salts dissolve in water into ions, so their solutions conduct. Strong electrolytes ionise completely and weak ones only partly. Sugar and ethanol do not ionise, so their solutions do not conduct.')},
+
+/* ===== 16. Độ tan ===== */
+{id:'dotan',g:'vo',title:T('Độ tan và dung dịch bão hòa','Solubility and Saturated Solutions'),grade:T('Lớp 8','Grade 8'),
+ goal:T('Thay đổi nhiệt độ, lượng KNO₃ và lượng nước để xem chất tan hết hay còn cặn.','Change the temperature, the amount of KNO₃ and of water to see whether it dissolves or leaves a residue.'),
+ ctl:[{k:'T',label:T('Nhiệt độ','Temperature'),min:0,max:100,step:5,v:20,u:'°C'},{k:'m',label:T('Khối lượng KNO₃','Mass of KNO₃'),min:0,max:120,step:5,v:40,u:'g'},{k:'w',label:T('Khối lượng nước','Mass of water'),min:50,max:200,step:10,v:100,u:'g'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const S=SOLU(s.T),cap=S*s.w/100,dis=Math.min(s.m,cap),und=s.m-dis,lv=.35+.45*(s.w-50)/150;
+  beaker(70,160,250,240,'rgba(120,180,240,.35)',lv);
+  for(let i=0;i<Math.round(dis/3);i++){const x=84+((i*89)%220)+Math.sin(s.t+i)*5,y=160+240*(1-lv)+18+((i*53)%Math.max(30,240*lv-40))+Math.cos(s.t*.8+i)*5;ctx.fillStyle='rgba(30,64,175,.75)';ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fill();}
+  for(let i=0;i<Math.min(40,Math.ceil(und/2.5));i++){const x=84+(i%12)*18+((Math.floor(i/12))%2)*8,y=392-Math.floor(i/12)*10;ctx.fillStyle='#f8fafc';ctx.strokeStyle='#64748b';ctx.lineWidth=1.2;ctx.fillRect(x,y-8,12,8);ctx.strokeRect(x,y-8,12,8);}
+  txt(T('Nước ','Water ')+s.w+' g',195,430,{size:13,col:MUTE});
+  const px=t=>470+300*t/100,py=v=>380-290*v/260;line(470,380,775,380,'#1c2433',2);line(470,380,470,70,'#1c2433',2);txt(T('Độ tan (g / 100 g nước)','Solubility (g / 100 g water)'),470,52,{size:13,align:'left',col:MUTE});txt('°C',778,398,{size:12,align:'right',col:MUTE});
+  [0,50,100].forEach(t=>{line(px(t),380,px(t),386,'#1c2433',1.5);txt(String(t),px(t),398,{size:12,col:MUTE});});[0,100,200].forEach(v=>{line(464,py(v),470,py(v),'#1c2433',1.5);txt(String(v),458,py(v),{size:12,align:'right',col:MUTE});});
+  ctx.save();ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();for(let t=0;t<=100;t+=2){t?ctx.lineTo(px(t),py(SOLU(t))):ctx.moveTo(px(t),py(SOLU(t)));}ctx.stroke();ctx.restore();
+  const need=Math.min(260,s.m/s.w*100);line(px(s.T),380,px(s.T),py(need),'#cbd5e1',1.5,[4,4]);
+  ctx.fillStyle=need>S?'#dc2626':'#16a34a';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px(s.T),py(need),8,0,7);ctx.fill();ctx.stroke();
+  txt(T('Nằm dưới đường cong: tan hết','Below the curve: all dissolves'),620,112,{size:12,col:'#16a34a',bold:1});txt(T('Nằm trên đường cong: còn cặn','Above the curve: residue'),620,130,{size:12,col:'#dc2626',bold:1});},
+ read(s){const S=SOLU(s.T),cap=S*s.w/100,dis=Math.min(s.m,cap),und=s.m-dis;
+  return row(T('Độ tan S ở nhiệt độ này','Solubility S at this temperature'),f(S,0)+' g/100 g')+row(T('Chất tan đã hòa tan','Dissolved'),f(dis,1)+' g')+row(T('Chất rắn còn lại','Undissolved'),f(und,1)+' g')+row('C%',f(dis/(dis+s.w)*100,1)+'%')+
+   verdict(und>0.05?T('Dung dịch bão hòa: không hòa tan thêm được nữa, còn cặn ở đáy','Saturated solution: no more can dissolve and a residue remains'):(Math.abs(s.m-cap)<0.05?T('Vừa bão hòa','Just saturated'):T('Dung dịch chưa bão hòa: còn hòa tan thêm được','Unsaturated solution: more can still dissolve')));},
+ qs:[T('Ở 20 °C, 100 g nước hòa tan tối đa bao nhiêu gam KNO₃?','At 20 °C, how many grams of KNO₃ dissolve in 100 g of water at most?'),T('Làm nguội dung dịch bão hòa ở 80 °C xuống 20 °C thì có hiện tượng gì?','What happens when a saturated solution at 80 °C cools to 20 °C?'),T('Độ tan của chất rắn thường thay đổi thế nào khi nhiệt độ tăng?','How does the solubility of most solids change as temperature rises?')],
+ concl:T('Độ tan (S) là số gam chất tan trong 100 g nước để tạo dung dịch bão hòa ở nhiệt độ xác định. Với phần lớn chất rắn, nhiệt độ càng cao thì độ tan càng lớn. Làm nguội dung dịch bão hòa nóng sẽ làm chất tan kết tinh.','Solubility (S) is the grams of solute that make a saturated solution with 100 g of water at a given temperature. For most solids it rises with temperature. Cooling a hot saturated solution makes the solute crystallise.')},
+
+/* ===== 17. Điện phân nước ===== */
+{id:'dienphan',g:'vo',title:T('Điện phân nước','Electrolysis of Water'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Cho dòng điện chạy qua nước và so sánh thể tích khí hiđro với oxi thu được.','Pass a current through water and compare the volumes of hydrogen and oxygen.'),
+ ctl:[{k:'I',label:T('Cường độ dòng điện','Current'),min:.5,max:5,step:.5,v:2,u:'A',d:1},{k:'tm',label:T('Thời gian điện phân','Electrolysis time'),min:0,max:30,step:1,v:15,u:'phút'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const Q=s.I*s.tm*60,vh=Q/(2*96485)*22400,vo=vh/2,hh=v=>clamp(v/1100*250,0,250);
+  txt('2H₂O → 2H₂ + O₂',400,28,{size:20,bold:1});
+  beaker(230,330,340,90,'rgba(120,180,240,.4)',.85);
+  [[315,vh,'H₂','#2563eb'],[485,vo,'O₂','#dc4a26']].forEach(g=>{const x=g[0],h=hh(g[1]);ctx.fillStyle='rgba(120,180,240,.4)';ctx.fillRect(x-26,80+h,52,250-h);ctx.fillStyle='#f8fafc';ctx.fillRect(x-26,80,52,h);
+   ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-26,80);ctx.lineTo(x-26,340);ctx.moveTo(x+26,80);ctx.lineTo(x+26,340);ctx.stroke();ctx.restore();
+   for(let m=0;m<=1000;m+=250){const y=80+250*m/1100;line(x-26,y,x-16,y,'#1c2433',1.2);}
+   line(x,420,x,330,'#475569',5);if(Q>0)for(let i=0;i<5;i++)bub(x+Math.sin(i*2+s.t*3)*8,330-((s.t*70+i*37)%240),3+i%2);
+   txt(g[2]+' '+f(g[1],0)+' mL',x,60,{size:16,bold:1,col:g[3]});});
+  txt(T('Cực âm (−)','Cathode (−)'),315,446,{size:13,col:MUTE});txt(T('Cực dương (+)','Anode (+)'),485,446,{size:13,col:MUTE});
+  line(315,420,315,452,'#1c2433',2);line(315,452,385,452,'#1c2433',2);line(485,420,485,452,'#1c2433',2);line(485,452,415,452,'#1c2433',2);line(385,442,385,462,'#1c2433',3);line(400,448,400,456,'#1c2433',6);line(415,442,415,462,'#1c2433',3);},
+ read(s){const Q=s.I*s.tm*60,vh=Q/(2*96485)*22400;
+  return row(T('Điện lượng Q = I × t','Charge Q = I × t'),f(Q,0)+' C')+row(T('Thể tích H₂ (ở đktc)','Volume of H₂ (STP)'),f(vh,0)+' mL')+row(T('Thể tích O₂ (ở đktc)','Volume of O₂ (STP)'),f(vh/2,0)+' mL')+row(T('Khối lượng nước bị phân hủy','Mass of water decomposed'),f(vh/22400*18,2)+' g')+
+   verdict(T('V(H₂) : V(O₂) = 2 : 1, đúng tỉ lệ hệ số trong phương trình','V(H₂) : V(O₂) = 2 : 1, matching the coefficients in the equation'));},
+ qs:[T('Vì sao khí ở cực âm nhiều gấp đôi khí ở cực dương?','Why is there twice as much gas at the cathode as at the anode?'),T('Làm sao nhận ra khí ở mỗi ống là H₂ hay O₂?','How would you tell which tube holds H₂ and which O₂?'),T('Gấp đôi cường độ dòng điện thì lượng khí thu được thay đổi thế nào?','If you double the current, how does the amount of gas change?')],
+ concl:T('Điện phân nước tạo khí hiđro ở cực âm và khí oxi ở cực dương theo tỉ lệ thể tích 2 : 1: 2H₂O → 2H₂ + O₂. Điều này chứng tỏ nước gồm hai nguyên tố hiđro và oxi, với số nguyên tử H gấp đôi O.','Electrolysis of water gives hydrogen at the cathode and oxygen at the anode in a 2 : 1 volume ratio: 2H₂O → 2H₂ + O₂. It shows water consists of hydrogen and oxygen, with twice as many H atoms as O atoms.')},
+
+/* ===== 18. Oxit ===== */
+{id:'oxit',g:'vo',title:T('Oxit axit và oxit bazơ','Acidic and Basic Oxides'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Cho oxit vào nước có quỳ tím để phân biệt oxit axit, oxit bazơ và oxit không tan.','Add an oxide to water with litmus to tell acidic, basic and insoluble oxides apart.'),
+ ctl:[{k:'ox',label:T('Oxit','Oxide'),type:'select',v:0,opts:OXI.map((x,i)=>[i,x.n+' ('+x.t+')'])},{k:'f',label:T('Lượng oxit cho vào','Amount of oxide added'),min:0,max:100,step:5,v:0,u:'%'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const O=OXI[s.ox],fr=s.f/100,pH=O.ph(fr),c=PHC(0,pH);
+  beaker(300,160,200,220,`rgba(${c[0]},${c[1]},${c[2]},.8)`,.72);
+  if(O.gas&&fr>0){line(180,110,430,110,'#64748b',5);line(430,110,430,350,'#64748b',5);txt(O.n,170,92,{size:15,bold:1,col:MUTE});for(let i=0;i<7;i++)bub(430+Math.sin(i*2+s.t*3)*10,350-((s.t*60+i*29)%130),3+i%3);}
+  if(!O.gas)for(let i=0;i<Math.round(O.rem*18*fr);i++){ctx.fillStyle=O.col;ctx.strokeStyle='#1c2433';ctx.lineWidth=1;ctx.fillRect(312+(i*37)%170,366-Math.floor(i/6)*7,9,7);}
+  txt(T('Nước + quỳ tím','Water + litmus'),400,142,{size:14,bold:1,col:MUTE});txt('pH = '+f(pH,1),400,404,{size:15,bold:1});
+  txt(O.eq,400,438,{size:17,bold:1,col:O.k==='kt'?'#b45309':'#16a34a'});},
+ read(s){const O=OXI[s.ox],pH=O.ph(s.f/100);
+  return row(T('Loại oxit','Oxide type'),O.k==='ax'?T('Oxit axit','Acidic oxide'):O.k==='bz'?T('Oxit bazơ','Basic oxide'):T('Oxit bazơ không tan','Insoluble basic oxide'))+row('pH',f(pH,1))+
+   row(T('Màu quỳ tím','Litmus colour'),pH<6.5?T('Đỏ','Red'):pH>7.5?T('Xanh','Blue'):T('Tím','Purple'))+
+   verdict(O.k==='ax'?T('Oxit axit + nước → axit: làm quỳ tím hóa đỏ','Acidic oxide + water → acid: litmus turns red'):O.k==='bz'?T('Oxit bazơ tan + nước → bazơ: làm quỳ tím hóa xanh','Soluble basic oxide + water → base: litmus turns blue'):T('CuO không tan trong nước nên quỳ tím không đổi màu','CuO does not dissolve, so litmus does not change'));},
+ qs:[T('Oxit của phi kim (CO₂, SO₂) thường là oxit axit hay oxit bazơ?','Are oxides of non-metals (CO₂, SO₂) usually acidic or basic?'),T('Mưa axit hình thành do khí nào hòa tan vào nước mưa?','Which gases dissolving in rain cause acid rain?'),T('Vì sao nước vôi trong (Ca(OH)₂) làm quỳ tím hóa xanh?','Why does limewater (Ca(OH)₂) turn litmus blue?')],
+ concl:T('Oxit axit (thường là oxit của phi kim như CO₂, SO₂) tác dụng với nước tạo axit. Oxit bazơ (thường là oxit của kim loại) như CaO, Na₂O tác dụng với nước tạo bazơ. Một số oxit bazơ như CuO không tan trong nước.','Acidic oxides (usually of non-metals, such as CO₂ and SO₂) react with water to give acids. Basic oxides (usually of metals) such as CaO and Na₂O react with water to give bases. Some, like CuO, do not dissolve.')},
+
+/* ===== 19. Axit axetic ===== */
+{id:'axetic',g:'huu',title:T('Axit axetic: tính axit','Acetic Acid: Acidic Properties'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Thử axit axetic với quỳ tím, magie, đá vôi và NaOH để thấy tính chất của một axit yếu.','Test acetic acid with litmus, magnesium, limestone and NaOH to see the behaviour of a weak acid.'),
+ ctl:[{k:'rg',label:T('Chất thử','Reagent'),type:'select',v:0,opts:[[0,'Quỳ tím'],[1,'Magie (Mg)'],[2,'Đá vôi (CaCO₃)'],[3,'NaOH + phenolphtalein']]},{k:'a',label:T('Lượng axit axetic đã thêm','Acetic acid added'),min:0,max:100,step:5,v:0,u:'%'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const fr=s.a/100,r=s.rg,pH=r===0?7-4.6*fr:(r===3?13-11*fr:3),c=r===0?PHC(0,pH):(r===3?PHC(1,pH):[205,230,248]);
+  beaker(300,150,200,230,`rgba(${c[0]},${c[1]},${c[2]},.75)`,.72);
+  if(r===1){ctx.fillStyle='#cbd5e1';ctx.strokeStyle='#1c2433';ctx.lineWidth=1.5;ctx.fillRect(392,120,16,230);ctx.strokeRect(392,120,16,230);}
+  if(r===2)for(let i=0;i<7;i++){ctx.fillStyle='#f1f5f9';ctx.strokeStyle='#64748b';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(330+i*20,350-(i%2)*8,18,16,4);ctx.fill();ctx.stroke();}
+  if(r===1||r===2){const n=Math.round(14*fr);for(let i=0;i<n;i++)bub(320+((i*67)%160)+Math.sin(s.t*2+i)*6,360-((s.t*55+i*31)%190),3+i%3);}
+  txt('CH₃COOH',400,132,{size:16,bold:1,col:MUTE});
+  txt(['CH₃COOH ⇌ CH₃COO⁻ + H⁺','2CH₃COOH + Mg → (CH₃COO)₂Mg + H₂↑','2CH₃COOH + CaCO₃ → (CH₃COO)₂Ca + CO₂↑ + H₂O','CH₃COOH + NaOH → CH₃COONa + H₂O'][r],400,426,{size:16,bold:1,col:'#0f9d6b'});},
+ read(s){const fr=s.a/100,r=s.rg,pH=r===0?7-4.6*fr:(r===3?13-11*fr:3);
+  const obs=[fr>0?T('Quỳ tím chuyển sang đỏ nhạt (axit yếu)','Litmus turns pale red (a weak acid)'):T('Quỳ tím màu tím ban đầu','Litmus starts purple'),fr>0?T('Mg tan dần, có bọt khí H₂','Mg dissolves and H₂ bubbles form'):T('Chưa thêm axit','No acid added yet'),fr>0?T('Đá vôi sủi bọt khí CO₂','The limestone fizzes with CO₂'):T('Chưa thêm axit','No acid added yet'),pH>8.2?T('Dung dịch còn hồng (còn dư NaOH)','Still pink (NaOH left over)'):T('Hết hồng: NaOH đã bị trung hòa','The pink is gone: NaOH is neutralised')][r];
+  return row(T('Hiện tượng','Observation'),obs)+(r===0||r===3?row('pH',f(pH,1)):'')+verdict(T('Axit axetic có tính chất của một axit nhưng yếu hơn HCl: đổi màu quỳ tím nhạt hơn, phản ứng chậm hơn','Acetic acid behaves like an acid but is weaker than HCl: a paler litmus change and slower reactions'));},
+ qs:[T('Viết phương trình axit axetic phản ứng với Mg.','Write the equation for acetic acid reacting with Mg.'),T('Vì sao giấm ăn (axit axetic 2–5%) có vị chua?','Why does vinegar (2–5% acetic acid) taste sour?'),T('Dùng giấm để tẩy cặn vôi (CaCO₃) trong ấm đun nước dựa trên phản ứng nào?','Vinegar descales kettles (CaCO₃): which reaction is behind this?')],
+ concl:T('Axit axetic CH₃COOH là axit hữu cơ yếu. Nó làm quỳ tím hóa đỏ nhạt, tác dụng với kim loại hoạt động (giải phóng H₂), với muối cacbonat (giải phóng CO₂) và với bazơ (tạo muối và nước).','Acetic acid CH₃COOH is a weak organic acid. It turns litmus pale red, reacts with active metals (releasing H₂), with carbonates (releasing CO₂) and with bases (giving a salt and water).')},
+
+/* ===== 20. Phản ứng este hóa ===== */
+{id:'este',g:'huu',title:T('Phản ứng este hóa','Esterification'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Đun axit axetic với etanol và theo dõi lượng este, xem chất xúc tác và tỉ lệ chất ảnh hưởng thế nào.','Heat acetic acid with ethanol and follow the ester formed, seeing how catalyst and ratio matter.'),
+ ctl:[{k:'r',label:T('Số mol etanol (axit = 1 mol)','Moles of ethanol (acid = 1 mol)'),min:1,max:4,step:.5,v:1,u:'mol',d:1},{k:'cat',label:T('Chất xúc tác','Catalyst'),type:'select',v:1,opts:[[0,'Không dùng'],[1,'H₂SO₄ đặc']]},{k:'Tp',label:T('Nhiệt độ','Temperature'),min:40,max:100,step:10,v:70,u:'°C'},{k:'tm',label:T('Thời gian đun','Heating time'),min:0,max:120,step:5,v:20,u:'phút'}],
+ init(s){},
+ draw(s,dt){const E=ESTER(s),x=E.xeq*(1-Math.exp(-E.k*s.tm)),sc=170/Math.max(s.r,1.5);
+  txt('CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',400,28,{size:18,bold:1});
+  [[1-x,T('Axit','Acid'),'#f59e0b'],[s.r-x,T('Rượu','Alcohol'),'#2563eb'],[x,T('Este','Ester'),'#16a34a'],[x,T('Nước','Water'),'#38bdf8']].forEach((b,i)=>{const bx=60+i*85,h=b[0]*sc;ctx.fillStyle=b[2];ctx.fillRect(bx,400-h,52,h);txt(f(b[0],2),bx+26,400-h-12,{size:13,bold:1});txt(b[1],bx+26,420,{size:13,bold:1});});
+  line(46,400,406,400,'#1c2433',2);
+  const px=t=>470+300*t/120,py=v=>380-280*v;line(470,380,775,380,'#1c2433',2);line(470,380,470,84,'#1c2433',2);txt(T('Este (mol) theo thời gian','Ester (mol) over time'),470,64,{size:13,align:'left',col:MUTE});txt(T('phút','min'),778,398,{size:12,align:'right',col:MUTE});
+  [0,60,120].forEach(t=>{line(px(t),380,px(t),386,'#1c2433',1.5);txt(String(t),px(t),398,{size:12,col:MUTE});});[0,.5,1].forEach(v=>{line(464,py(v),470,py(v),'#1c2433',1.5);txt(String(v),458,py(v),{size:12,align:'right',col:MUTE});});
+  line(470,py(E.xeq),775,py(E.xeq),'#dc2626',1.5,[5,5]);txt(T('Cân bằng','Equilibrium'),772,py(E.xeq)-10,{size:12,align:'right',col:'#dc2626',bold:1});
+  ctx.save();ctx.strokeStyle='#16a34a';ctx.lineWidth=3;ctx.beginPath();for(let t=0;t<=120;t+=2){const X=px(t),Y=py(E.xeq*(1-Math.exp(-E.k*t)));t?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();ctx.restore();
+  ctx.fillStyle='#dc4a26';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px(s.tm),py(x),7,0,7);ctx.fill();ctx.stroke();},
+ read(s){const E=ESTER(s),x=E.xeq*(1-Math.exp(-E.k*s.tm));
+  return row(T('Este đã tạo','Ester formed'),f(x,2)+' mol')+row(T('Hiệu suất so với axit','Yield based on the acid'),f(x*100,0)+'%')+row(T('Tối đa khi cân bằng','Maximum at equilibrium'),f(E.xeq*100,0)+'%')+
+   verdict(T('Phản ứng thuận nghịch: không bao giờ hết hoàn toàn. Dùng dư rượu làm tăng hiệu suất, xúc tác chỉ làm đạt cân bằng nhanh hơn','A reversible reaction never goes to completion. Excess alcohol raises the yield while the catalyst only gets to equilibrium faster'));},
+ qs:[T('Vì sao thêm H₂SO₄ đặc không làm tăng hiệu suất mà chỉ làm phản ứng nhanh hơn?','Why does adding concentrated H₂SO₄ only speed the reaction up and not raise the yield?'),T('Làm thế nào để thu được nhiều este hơn từ 1 mol axit?','How can you get more ester from 1 mol of acid?'),T('Este etyl axetat có mùi gì? Nêu một ứng dụng.','What does ethyl acetate smell like? Name an application.')],
+ concl:T('Axit tác dụng với rượu tạo este và nước, đó là phản ứng este hóa: CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. Đây là phản ứng thuận nghịch nên đạt cân bằng ở hiệu suất khoảng 67% (tỉ lệ 1 : 1). H₂SO₄ đặc là chất xúc tác.','An acid and an alcohol give an ester and water: CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. It is reversible and reaches equilibrium at about 67% yield (1 : 1 ratio). Concentrated H₂SO₄ is the catalyst.')},
+
+/* ===== 21. Xà phòng hóa ===== */
+{id:'xaphong',g:'huu',title:T('Chất béo và xà phòng hóa','Fats and Saponification'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Đun chất béo với dung dịch NaOH để tạo xà phòng và glixerol, rồi thử thêm muối ăn để tách xà phòng.','Heat fat with NaOH solution to make soap and glycerol, then add salt to separate the soap.'),
+ ctl:[{k:'na',label:T('Khối lượng NaOH (100 g chất béo)','Mass of NaOH (for 100 g of fat)'),min:0,max:30,step:2,v:12,u:'g'},{k:'tm',label:T('Thời gian đun','Heating time'),min:0,max:60,step:5,v:30,u:'phút'},{k:'Tp',label:T('Nhiệt độ','Temperature'),min:40,max:100,step:10,v:90,u:'°C'},{k:'salt',label:T('Thêm muối ăn','Add table salt'),type:'select',v:0,opts:[[0,'Không'],[1,'Có']]}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const cv=SAPO(s),x0=240,w=240,H=210,yb=370;
+  ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0-8,yb-H-8);ctx.lineTo(x0,yb-H);ctx.lineTo(x0,yb);ctx.lineTo(x0+w,yb);ctx.lineTo(x0+w,yb-H);ctx.lineTo(x0+w+8,yb-H-8);ctx.stroke();ctx.restore();
+  const hf=H*.2*(1-cv),hs=H*.22*cv,ha=H*.5;let y=yb;
+  const layer=(h,col)=>{ctx.fillStyle=col;ctx.fillRect(x0+1,y-h,w-2,h);y-=h;};
+  if(s.salt&&cv>.25){layer(ha,'rgba(170,205,245,.55)');layer(hs,'rgba(255,255,255,.95)');layer(hf,'rgba(250,204,21,.7)');}
+  else{layer(ha+hs,`rgba(${Math.round(170+85*cv)},${Math.round(205+50*cv)},${Math.round(245+10*cv)},.75)`);layer(hf,'rgba(250,204,21,.75)');}
+  for(let i=0;i<8;i++){const fl=Math.sin(s.t*8+i)*4;ctx.fillStyle=i%2?'#fbbf24':'#f97316';ctx.beginPath();ctx.ellipse(x0+40+i*23,yb+22,7,12+fl,0,0,7);ctx.fill();}
+  txt('(C₁₇H₃₅COO)₃C₃H₅ + 3NaOH → 3C₁₇H₃₅COONa + C₃H₅(OH)₃',400,28,{size:15,bold:1});
+  const bars=[[T('Chất béo còn','Fat left'),100*(1-cv),'#f59e0b'],[T('Xà phòng','Soap'),103.1*cv,'#64748b'],[T('Glixerol','Glycerol'),10.3*cv,'#38bdf8']];
+  bars.forEach((b,i)=>{const y2=140+i*80;txt(b[0],530,y2-24,{size:14,align:'left',bold:1});ctx.fillStyle='#e2e8f0';ctx.fillRect(530,y2-10,220,22);ctx.fillStyle=b[2];ctx.fillRect(530,y2-10,220*Math.min(1,b[1]/105),22);txt(f(b[1],0)+' g',754,y2+1,{size:13,align:'left'});});
+  txt(s.salt?(cv>.25?T('Xà phòng nổi lên thành lớp trắng','The soap floats up as a white layer'):T('Chưa đủ xà phòng để tách','Not enough soap to separate yet')):T('Xà phòng tan lẫn trong hỗn hợp','The soap is mixed in the solution'),360,430,{size:14,bold:1,col:MUTE});},
+ read(s){const cv=SAPO(s);
+  return row(T('Mức xà phòng hóa','Saponified'),f(cv*100,0)+'%')+row(T('NaOH cần đủ cho 100 g chất béo','NaOH needed for 100 g of fat'),'≈ 13,5 g')+
+   verdict(s.na<13.5&&cv>0?T('Thiếu NaOH nên chất béo không phản ứng hết','Too little NaOH, so not all of the fat reacts'):(cv>.95?T('Xà phòng hóa gần hoàn toàn','Saponification is almost complete'):T('Đun lâu hơn hoặc nóng hơn để phản ứng nhanh hơn','Heat longer or hotter to speed the reaction up')));},
+ qs:[T('Vì sao phải đun nóng khi xà phòng hóa?','Why must the mixture be heated for saponification?'),T('Thêm muối ăn bão hòa có tác dụng gì?','What does adding saturated salt solution do?'),T('Glixerol thu được dùng làm gì?','What is the glycerol used for?')],
+ concl:T('Chất béo tác dụng với dung dịch kiềm khi đun nóng tạo glixerol và muối của axit béo (xà phòng). Thêm muối ăn làm xà phòng tách khỏi dung dịch và nổi lên trên. Chất béo là este của glixerol với các axit béo.','Fat heated with an alkali solution gives glycerol and the salt of a fatty acid (soap). Adding salt separates the soap, which floats. Fats are esters of glycerol with fatty acids.')},
+
+/* ===== 22. Cacbohiđrat ===== */
+{id:'cacbohidrat',g:'huu',title:T('Glucozơ, saccarozơ và tinh bột','Glucose, Sucrose and Starch'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Thử từng chất với dung dịch iot, phản ứng tráng bạc và thủy phân để nhận biết chúng.','Test each substance with iodine, the silver mirror reaction and hydrolysis to identify them.'),
+ ctl:[{k:'sub',label:T('Chất','Substance'),type:'select',v:0,opts:CARB.map((x,i)=>[i,x.n])},{k:'test',label:T('Phép thử','Test'),type:'select',v:0,opts:[[0,T('Tráng bạc (AgNO₃/NH₃, đun nóng)','Silver mirror (AgNO₃/NH₃, heat)')],[1,T('Dung dịch iot','Iodine solution')],[2,T('Đun với axit loãng, rồi tráng bạc','Heat with dilute acid, then silver mirror')]]},{k:'pg',label:T('Tiến độ phản ứng','Reaction progress'),min:0,max:100,step:5,v:0,u:'%'}],
+ init(s){},
+ draw(s,dt){const C=CARB[s.sub],pg=s.pg/100,res=CARBR(s),mirror=res.mirror*clamp((pg-res.at)/(1-res.at+1e-6),0,1),blue=res.blue*pg;
+  txt(C.f,400,34,{size:22,bold:1});
+  const x0=330,w=140,yt=90,yb=380,iod=s.test===1?(blue>0?[30+(1-blue)*150,30+(1-blue)*60,90+(1-blue)*30]:[220,170,70]):null,col=s.test===1?(res.blue?`rgba(${Math.round(210-180*blue)},${Math.round(160-130*blue)},${Math.round(60+30*blue)},.8)`:'rgba(220,170,70,.55)'):'rgba(205,230,248,.5)';
+  ctx.fillStyle=col;ctx.fillRect(x0+1,170,w-2,yb-170-w/2+36);ctx.beginPath();ctx.arc(x0+w/2,yb-w/2+36,w/2-1,0,Math.PI);ctx.fill();
+  if(mirror>0){const g=ctx.createLinearGradient(x0,0,x0+w,0);g.addColorStop(0,'#f8fafc');g.addColorStop(.5,'#94a3b8');g.addColorStop(1,'#f1f5f9');ctx.globalAlpha=mirror;ctx.fillStyle=g;ctx.fillRect(x0+1,150,10,yb-150-w/2+40);ctx.fillRect(x0+w-11,150,10,yb-150-w/2+40);ctx.beginPath();ctx.arc(x0+w/2,yb-w/2+36,w/2-1,.15,Math.PI-.15);ctx.lineTo(x0+w/2,yb-w/2+36);ctx.fill();ctx.globalAlpha=1;}
+  ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,yt);ctx.lineTo(x0,yb-w/2+36);ctx.arc(x0+w/2,yb-w/2+36,w/2,Math.PI,0,true);ctx.lineTo(x0+w,yt);ctx.stroke();ctx.restore();
+  txt(res.msg,400,432,{size:16,bold:1,col:res.pos?'#16a34a':'#b45309'});},
+ read(s){const res=CARBR(s),C=CARB[s.sub];return row(T('Nhóm chất','Class'),C.cls)+row(T('Kết quả','Result'),res.msg)+verdict(C.v);},
+ qs:[T('Chất nào cho phản ứng tráng bạc? Vì sao saccarozơ không tráng bạc ngay?','Which substance gives the silver mirror? Why does sucrose not give it directly?'),T('Hồ tinh bột gặp iot có màu gì? Cách nhận biết tinh bột trong đời sống.','What colour does starch give with iodine? How can you spot starch in daily life?'),T('Thủy phân saccarozơ tạo ra những chất nào?','Which substances does the hydrolysis of sucrose produce?')],
+ concl:T('Glucozơ có phản ứng tráng bạc. Saccarozơ không tráng bạc nhưng bị thủy phân trong axit thành glucozơ và fructozơ. Tinh bột làm dung dịch iot hóa xanh tím và thủy phân tạo glucozơ. Đó là các phản ứng đặc trưng để nhận biết cacbohiđrat.','Glucose gives the silver mirror. Sucrose does not, but hydrolyses in acid into glucose and fructose. Starch turns iodine blue-black and hydrolyses to glucose. These characteristic reactions identify the carbohydrates.')},
+
+/* ===== 23. Polime ===== */
+{id:'polime',g:'huu',title:T('Polime và phản ứng trùng hợp','Polymers and Polymerisation'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Cho các phân tử monome nối lại thành chuỗi polime và xem khối lượng phân tử tăng lên.','Link monomer molecules into a polymer chain and watch the molar mass grow.'),
+ ctl:[{k:'mono',label:T('Monome','Monomer'),type:'select',v:0,opts:POLY.map((x,i)=>[i,x.n])},{k:'n',label:T('Số mắt xích (n)','Number of units (n)'),min:2,max:10,step:1,v:6,u:''},{k:'pg',label:T('Tiến độ trùng hợp','Polymerisation progress'),min:0,max:100,step:5,v:0,u:'%'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const P=POLY[s.mono],n=s.n,k=Math.round(n*s.pg/100),uw=Math.min(74,640/n),x0=400-n*uw/2;
+  txt(P.eq,400,30,{size:17,bold:1});
+  for(let i=0;i<n;i++){const x=x0+i*uw+uw/2;if(i<k){const y=300;ctx.fillStyle=P.col;ctx.strokeStyle='#1c2433';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-uw/2+4,y-26,uw-8,52,8);ctx.fill();ctx.stroke();txt(P.u,x,y,{size:uw>60?13:10,bold:1});if(i>0)line(x-uw/2-1,y,x-uw/2+5,y,'#1c2433',4);}
+   else{const y=130+Math.sin(s.t*2+i)*5;ctx.fillStyle='#fef3c7';ctx.strokeStyle='#1c2433';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-uw/2+4,y-22,uw-8,44,8);ctx.fill();ctx.stroke();txt(P.m,x,y,{size:uw>60?12:9,bold:1});}}
+  if(k>0){txt('[',x0-14,300,{size:56,col:'#1c2433'});txt(']',x0+k*uw+10,300,{size:56,col:'#1c2433'});txt('n = '+k,x0+k*uw+34,330,{size:15,bold:1,col:'#0f9d6b',align:'left'});}
+  txt(T('Monome (còn tự do)','Monomers (still free)'),400,84,{size:13,col:MUTE});txt(T('Polime (đã nối chuỗi)','Polymer (linked chain)'),400,376,{size:13,col:MUTE});},
+ read(s){const P=POLY[s.mono],k=Math.round(s.n*s.pg/100);
+  return row(T('Monome','Monomer'),P.n)+row(T('Polime tạo thành','Polymer formed'),P.pn)+row(T('Khối lượng mol polime','Molar mass of the polymer'),f(P.M*Math.max(k,0),k?1:0)+' g/mol')+
+   verdict(T('Nhiều phân tử nhỏ (monome) có liên kết đôi mở ra nối với nhau thành phân tử rất lớn (polime)','Many small molecules (monomers) open their double bonds and join into one very large molecule (a polymer)'));},
+ qs:[T('Vì sao monome phải có liên kết đôi để trùng hợp được?','Why must a monomer have a double bond to polymerise?'),T('Polietilen được dùng làm những đồ vật nào trong đời sống?','Which everyday objects are made of polyethylene?'),T('Polime có khối lượng mol lớn hay nhỏ hơn monome? Gấp bao nhiêu lần?','Is a polymer’s molar mass bigger or smaller than the monomer’s? By what factor?')],
+ concl:T('Trùng hợp là quá trình nhiều phân tử nhỏ giống nhau (monome) có liên kết đôi kết hợp thành phân tử rất lớn (polime). Ví dụ etilen tạo polietilen (PE), propilen tạo polipropilen (PP), vinyl clorua tạo PVC. Polime là thành phần của nhựa, cao su và tơ sợi.','Polymerisation joins many identical small molecules (monomers) with double bonds into one huge molecule (a polymer). Ethylene gives polyethylene (PE), propylene gives polypropylene (PP) and vinyl chloride gives PVC. Polymers make up plastics, rubber and fibres.')},
+
+/* ===== 24. Chưng cất dầu mỏ ===== */
+{id:'chungcat',g:'huu',title:T('Chưng cất dầu mỏ','Distilling Crude Oil'),grade:T('Lớp 9','Grade 9'),
+ goal:T('Tăng nhiệt độ đun dầu thô để thu từng phân đoạn: khí, xăng, dầu hỏa, diesel và mazut.','Raise the temperature of the crude oil to collect each fraction: gas, petrol, kerosene, diesel and fuel oil.'),
+ ctl:[{k:'T',label:T('Nhiệt độ đun','Heating temperature'),min:20,max:400,step:10,v:150,u:'°C'}],
+ init(s){s.t=0;},
+ draw(s,dt){s.t+=dt;const T0=s.T,tx=330,tw=130,ty=60,th=300;
+  ctx.fillStyle='#fde68a22';ctx.save();ctx.strokeStyle='#1c2433';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(tx,ty,tw,th,10);ctx.stroke();ctx.restore();
+  const g=ctx.createLinearGradient(0,ty,0,ty+th);g.addColorStop(0,'rgba(96,165,250,.25)');g.addColorStop(1,'rgba(239,68,68,.35)');ctx.fillStyle=g;ctx.fillRect(tx+2,ty+2,tw-4,th-4);
+  for(let i=1;i<5;i++)line(tx,ty+i*60,tx+tw,ty+i*60,'#64748b',2);
+  ctx.fillStyle='#78350f';ctx.beginPath();ctx.roundRect(120,330,130,70,10);ctx.fill();txt(T('Dầu thô','Crude oil'),185,365,{size:15,bold:1,col:'#fff'});line(250,365,tx,365,'#64748b',5);
+  for(let i=0;i<5;i++){const y=380-i*70+(i?0:0);}
+  const top=FRAC.reduce((a,f,i)=>T0>f.lo?i:a,-1);
+  for(let i=0;i<8;i++){const x=tx+20+i*14,y=ty+th-20-((s.t*70+i*40)%Math.max(30,(top+1)*60));if(top>=0)bub(x,y,3);}
+  FRAC.forEach((F,i)=>{const y=ty+i*60+30,fill=clamp((T0-F.lo)/(F.hi-F.lo),0,1),row2=i;const ty2=ty+i*60+8;
+   line(tx+tw,y,540,y,'#64748b',3);ctx.fillStyle='#f1f5f9';ctx.strokeStyle='#1c2433';ctx.lineWidth=2;ctx.fillRect(540,y-20,190,40);ctx.fillStyle=F.col;ctx.fillRect(541,y-19,188*fill,38);ctx.strokeRect(540,y-20,190,40);
+   txt(F.n,545,y-30,{size:12,bold:1,align:'left',col:MUTE});txt(F.r,725,y-30,{size:11,align:'right',col:MUTE});});
+  txt(f(T0,0)+' °C',185,300,{size:20,bold:1,col:'#dc2626'});txt(T('Tháp chưng cất','Distillation column'),395,42,{size:14,bold:1,col:MUTE});},
+ read(s){const act=FRAC.filter(F=>s.T>F.lo);return row(T('Nhiệt độ đun','Heating temperature'),s.T+' °C')+row(T('Phân đoạn đã bay hơi','Fractions boiling off'),act.length?act.map(F=>F.n).join(', '):'–')+row(T('Phân đoạn nặng nhất đang thu','Heaviest fraction collected'),act.length?act[act.length-1].n:'–')+
+   verdict(T('Dầu thô là hỗn hợp: các chất có nhiệt độ sôi thấp bay hơi trước và lên cao hơn trong tháp','Crude oil is a mixture: components with low boiling points boil first and rise higher in the column'));},
+ qs:[T('Phân đoạn nào bay hơi đầu tiên khi đun dầu thô? Vì sao?','Which fraction boils off first when crude oil is heated? Why?'),T('Vì sao mazut nằm ở đáy tháp?','Why does fuel oil stay at the bottom of the column?'),T('Kể tên một ứng dụng của từng phân đoạn.','Name a use for each fraction.')],
+ concl:T('Dầu mỏ là hỗn hợp nhiều hiđrocacbon. Chưng cất phân đoạn tách dầu thô thành các phần có khoảng nhiệt độ sôi khác nhau: khí, xăng, dầu hỏa, diesel và mazut. Chất có mạch cacbon càng dài thì sôi càng cao.','Petroleum is a mixture of many hydrocarbons. Fractional distillation splits crude oil into parts with different boiling ranges: gas, petrol, kerosene, diesel and fuel oil. The longer the carbon chain, the higher the boiling point.')}
+];
+LESSONS.sort((a,b)=>Object.keys(GROUPS).indexOf(a.g)-Object.keys(GROUPS).indexOf(b.g));
 
 /* ---------- hình "Trong thực tế" ---------- */
 const FLASK=c=>`<path d="M68 10h24M72 10v28L44 84q-4 10 6 10h60q10 0 6-10L88 38V10" fill="#fff"/><path d="M52 70h56l8 14q3 7-5 7H49q-8 0-5-7z" fill="${c}" stroke="none"/>`;
@@ -596,10 +863,49 @@ const REAL={
  lenmen:[[T('Làm bánh mì','Baking bread'),T('Men sinh khí CO₂ làm bột nở xốp.','Yeast releases CO₂ that makes dough rise and turn fluffy.'),sv(`<path d="M30 70q0-36 50-36t50 36z" fill="#fcd34d"/><path d="M60 52h8M84 46h8M100 56h8"/>`)],
   [T('Nấu rượu, ủ bia','Brewing'),T('Nấm men chuyển đường thành etanol và CO₂.','Yeast converts sugar into ethanol and CO₂.'),sv(JAR('#fde68a'))],
   [T('Làm giấm','Making vinegar'),T('Etanol bị men giấm oxi hóa thành axit axetic.','Vinegar bacteria oxidise ethanol into acetic acid.'),sv(BOTTLE('#fde68a')+tx(80,82,'CH₃COOH',9))]],
- dongphan:[[T('Cùng công thức, khác chất','Same formula, different substances'),T('Etanol (lỏng, tan trong nước) và đimetyl ete (khí) đều là C₂H₆O.','Ethanol (a liquid that dissolves in water) and dimethyl ether (a gas) are both C₂H₆O.'),sv(FLASK('#fde68a')+tx(80,98,'C₂H₆O',10))],
+ dongphan:[[T('Cùng công thức, khác chất','Same formula, different substances'),T('Etanol (lỏng, tan trong nước) và đimetyl ete (khí) đều là C₂H₆O.','Ethanol (a liquid that dissolves in water) and dimethyl ether (a gas) are both C₂H₆O.'),sv(FLASK('#fde68a')+tx(80,84,'C₂H₆O',9))],
   [T('Xăng chống nổ','Anti-knock petrol'),T('Isooctan phân nhánh chống nổ tốt, là chuẩn của chỉ số octan trong xăng.','Branched isooctane resists knocking well and defines the octane rating of petrol.'),sv(DROP('#fbbf24')+tx(80,68,'98',16))],
   [T('Bình gas','Gas cylinder'),T('Butan và isobutan đều có trong bình gas nấu ăn.','Butane and isobutane are both found in cooking gas cylinders.'),sv(BOTTLE('#fca5a5')+tx(80,78,'C₄H₁₀',11))]]
 };
+
+Object.assign(REAL,{
+ tuanhoan:[[T('Bảng tuần hoàn trong lớp học','The table on the classroom wall'),T('Biết vị trí nguyên tố là đoán được tính chất: cùng nhóm thì tính chất giống nhau.','Knowing an element’s position lets you predict its behaviour: the same group behaves alike.'),sv(`<rect x="24" y="22" width="112" height="56" fill="#fff"/><path d="M24 40h112M24 58h112M52 22v56M80 22v56M108 22v56"/>`)],
+  [T('Kim loại kiềm','Alkali metals'),T('Li, Na, K cùng nhóm I đều mềm và phản ứng mạnh với nước.','Li, Na and K in group I are all soft and react strongly with water.'),sv(`<circle cx="80" cy="52" r="26" fill="#e9d5ff"/>${tx(80,57,'Na',16)}`)],
+  [T('Khí hiếm','Noble gases'),T('He, Ne, Ar có lớp ngoài cùng đầy electron nên rất bền, dùng làm đèn và bơm bóng bay.','He, Ne and Ar have full outer shells, so they are very stable and used in lights and balloons.'),sv(`<circle cx="80" cy="42" r="24" fill="#fecaca"/><path d="M80 66v26"/>${tx(80,47,'He',14)}`)]],
+ lienkethh:[[T('Muối ăn NaCl','Table salt NaCl'),T('Tinh thể muối gồm các ion Na⁺ và Cl⁻ xếp xen kẽ, hút nhau bằng liên kết ion.','Salt crystals are alternating Na⁺ and Cl⁻ ions held by ionic bonds.'),sv(`<rect x="40" y="22" width="80" height="56" fill="#fff"/>${tx(60,44,'Na⁺',10)}${tx(100,44,'Cl⁻',10)}${tx(60,68,'Cl⁻',10)}${tx(100,68,'Na⁺',10)}`)],
+  [T('Khí oxi O₂','Oxygen gas O₂'),T('Hai nguyên tử oxi dùng chung hai cặp electron: liên kết đôi trong phân tử O₂.','Two oxygen atoms share two electron pairs: the double bond of O₂.'),sv(`<circle cx="58" cy="50" r="26" fill="#fecaca"/><circle cx="102" cy="50" r="26" fill="#fecaca"/>${tx(80,55,'O=O',14)}`)],
+  [T('Nước H₂O','Water H₂O'),T('Mỗi phân tử nước có hai liên kết cộng hóa trị O–H.','Each water molecule has two covalent O–H bonds.'),sv(DROP('#7dd3fc')+tx(80,70,'H₂O',14))]],
+ dienli:[[T('Nước muối dẫn điện','Salty water conducts'),T('Nước biển có nhiều ion nên dẫn điện tốt; nước cất gần như không dẫn điện.','Sea water has many ions and conducts well; distilled water hardly conducts at all.'),sv(FLASK('#bfdbfe'))],
+  [T('Pin và ắc quy','Batteries'),T('Dung dịch điện li trong pin cho dòng ion chuyển động, tạo dòng điện.','The electrolyte in a battery lets ions move, producing current.'),sv(`<rect x="52" y="30" width="56" height="52" rx="6" fill="#fff"/><rect x="72" y="22" width="16" height="8" fill="#1c2433"/>${tx(80,62,'+ −',16)}`)],
+  [T('An toàn điện','Electrical safety'),T('Tay ướt hay nước có muối dẫn điện tốt nên rất nguy hiểm khi chạm vào ổ điện.','Wet hands and salty water conduct well, so touching sockets is dangerous.'),sv(DROP('#7dd3fc')+tx(80,70,'⚡',18))]],
+ dotan:[[T('Pha nước đường','Sweetening a drink'),T('Nước nóng hòa tan được nhiều đường hơn nước lạnh.','Hot water dissolves more sugar than cold water.'),sv(FLASK('#fde68a'))],
+  [T('Kết tinh muối từ nước biển','Salt from sea water'),T('Nước biển bay hơi làm dung dịch bão hòa và muối kết tinh.','Evaporating sea water makes the solution saturated and the salt crystallises.'),sv(`<path d="M20 80h120"/><path d="M40 80l12-18 12 18M80 80l12-18 12 18" fill="#fff"/>`)],
+  [T('Cá cần oxi hòa tan','Fish need dissolved oxygen'),T('Khí tan trong nước ít đi khi nước nóng lên, nên nước ấm ít oxi cho cá.','Gases dissolve less as water warms, so warm water holds less oxygen for fish.'),sv(`<path d="M40 50q30-26 70 0-40 26-70 0zM110 50l24-16v32z" fill="#fdba74"/><circle cx="62" cy="46" r="3" fill="#1c2433"/>`)]],
+ dienphan:[[T('Nhiên liệu hiđro','Hydrogen fuel'),T('Hiđro điều chế từ nước có thể dùng làm nhiên liệu sạch, cháy chỉ tạo ra nước.','Hydrogen made from water can be a clean fuel that burns to give only water.'),sv(BOTTLE('#bfdbfe')+tx(80,78,'H₂',12))],
+  [T('Oxi cho thợ lặn','Oxygen for divers'),T('Oxi thu từ điện phân nước dùng trong tàu ngầm và trạm vũ trụ.','Oxygen from water electrolysis is used in submarines and space stations.'),sv(BOTTLE('#fecaca')+tx(80,78,'O₂',12))],
+  [T('Mạ điện','Electroplating'),T('Dòng điện chạy qua dung dịch muối kim loại phủ lớp kim loại lên vật mạ.','Current through a metal salt solution coats an object with metal.'),sv(FLASK('#a7f3d0'))]],
+ oxit:[[T('Mưa axit','Acid rain'),T('SO₂ và NO₂ từ khói công nghiệp tan trong nước mưa tạo axit, làm hại cây và công trình.','SO₂ and NO₂ from industry dissolve in rain to make acids that harm plants and buildings.'),sv(`<path d="M30 40q0-20 24-20t24 14q24-4 28 14t-24 18H44q-14 0-14-26z" fill="#e2e8f0"/><path d="M52 70l-4 14M76 70l-4 14M100 70l-4 14"/>`)],
+  [T('Vôi sống','Quicklime'),T('CaO gặp nước tỏa nhiều nhiệt tạo vôi tôi Ca(OH)₂, dùng khử chua đất và xây dựng.','CaO with water releases heat and makes slaked lime Ca(OH)₂, used on acid soil and in building.'),sv(`<path d="M40 80l12-30 24 8 20-22 16 44z" fill="#f1f5f9"/>`)],
+  [T('Nước có ga','Fizzy drinks'),T('CO₂ tan trong nước tạo axit cacbonic yếu làm đồ uống có vị hơi chua.','CO₂ dissolves in water to make weak carbonic acid, giving a slightly sour taste.'),sv(BOTTLE('#a7f3d0')+tx(80,78,'CO₂',11))]],
+ axetic:[[T('Giấm ăn','Vinegar'),T('Giấm chứa 2–5% axit axetic, dùng nêm nếm và bảo quản thực phẩm.','Vinegar contains 2–5% acetic acid and is used in cooking and preserving.'),sv(BOTTLE('#fde68a')+tx(80,82,'CH₃COOH',8))],
+  [T('Tẩy cặn vôi','Descaling'),T('Giấm hòa tan cặn CaCO₃ trong ấm đun nước, sủi bọt khí CO₂.','Vinegar dissolves CaCO₃ scale in kettles with fizzing CO₂.'),sv(JAR('#fef9c3'))],
+  [T('Vị chua','Sour taste'),T('Các axit hữu cơ làm cho chanh, giấm và sữa chua có vị chua.','Organic acids give lemons, vinegar and yoghurt their sour taste.'),sv(`<circle cx="80" cy="52" r="30" fill="#fde047"/><path d="M80 22v60M50 52h60M59 31l42 42M101 31L59 73"/>`)]],
+ este:[[T('Hương liệu trái cây','Fruit flavours'),T('Nhiều este có mùi thơm của hoa quả (etyl axetat, isoamyl axetat) dùng làm hương liệu.','Many esters smell like fruit (ethyl acetate, isoamyl acetate) and are used as flavourings.'),sv(`<circle cx="80" cy="56" r="28" fill="#fca5a5"/><path d="M80 28q4-14 18-14"/>`)],
+  [T('Nước hoa','Perfume'),T('Este là thành phần tạo mùi thơm trong nước hoa và mỹ phẩm.','Esters give perfumes and cosmetics their pleasant smell.'),sv(BOTTLE('#e9d5ff'))],
+  [T('Dung môi sơn móng tay','Nail polish remover'),T('Etyl axetat là dung môi dễ bay hơi dùng trong sơn và chất tẩy sơn móng tay.','Ethyl acetate is a volatile solvent in paints and nail polish remover.'),sv(FLASK('#fbcfe8'))]],
+ xaphong:[[T('Xà phòng thủ công','Handmade soap'),T('Nấu dầu mỡ với NaOH tạo xà phòng và glixerol; đó chính là phản ứng xà phòng hóa.','Cooking fat with NaOH makes soap and glycerol: the saponification reaction.'),sv(`<rect x="38" y="36" width="84" height="40" rx="12" fill="#e0f2fe"/><circle cx="62" cy="26" r="6"/><circle cx="84" cy="18" r="4"/>`)],
+  [T('Vì sao xà phòng tẩy dầu mỡ','How soap removes grease'),T('Một đầu phân tử xà phòng ưa dầu, đầu kia ưa nước nên kéo dầu mỡ ra khỏi vải.','One end of a soap molecule loves oil and the other loves water, so it pulls grease off cloth.'),sv(`<circle cx="80" cy="52" r="26" fill="#fde68a"/><path d="M80 78l-12 14M80 78v14M80 78l12 14"/>`)],
+  [T('Chất béo trong thức ăn','Fats in food'),T('Dầu ăn, mỡ động vật là chất béo, cung cấp năng lượng cho cơ thể.','Cooking oils and animal fats are fats that supply the body with energy.'),sv(DROP('#fbbf24'))]],
+ cacbohidrat:[[T('Thử cơm bằng iot','Testing rice with iodine'),T('Nhỏ iot lên cơm hay khoai thấy màu xanh tím vì chúng chứa tinh bột.','Iodine on rice or potato turns blue-black because they contain starch.'),sv(`<path d="M30 56h100q-6 30-50 30T30 56z" fill="#fff"/><circle cx="62" cy="48" r="5" fill="#4c1d95"/><circle cx="82" cy="44" r="5" fill="#4c1d95"/>`)],
+  [T('Đường mía','Cane sugar'),T('Saccarozơ có trong mía, củ cải đường; vào cơ thể nó thủy phân thành glucozơ và fructozơ.','Sucrose from cane and beet hydrolyses to glucose and fructose in the body.'),sv(`<rect x="46" y="44" width="30" height="30" fill="#fff"/><rect x="82" y="44" width="30" height="30" fill="#fff"/><rect x="64" y="20" width="30" height="30" fill="#fff"/>`)],
+  [T('Tráng gương','Silvering mirrors'),T('Glucozơ khử bạc nitrat tạo lớp bạc, dùng tráng gương và ruột phích.','Glucose reduces silver nitrate to a silver layer, used for mirrors and flasks.'),sv(`<ellipse cx="80" cy="50" rx="30" ry="38" fill="#e5e7eb"/><path d="M64 34q8-12 24-8" stroke="#fff"/>`)]],
+ polime:[[T('Túi nilon và chai nhựa','Plastic bags and bottles'),T('Polietilen (PE) nhẹ, dẻo, không thấm nước.','Polyethylene (PE) is light, flexible and waterproof.'),sv(`<path d="M46 28h68l8 62H38z" fill="#e0f2fe"/><path d="M62 28q18-14 36 0"/>`)],
+  [T('Ống nước PVC','PVC pipes'),T('PVC bền, cách điện, dùng làm ống nước và vỏ dây điện.','PVC is durable and insulating, used for pipes and cable sheathing.'),sv(`<rect x="24" y="38" width="112" height="26" rx="13" fill="#fecaca"/>${tx(80,56,'PVC',13)}`)],
+  [T('Quần áo và cao su','Clothes and rubber'),T('Tơ nilon, tơ polieste và cao su đều là các polime.','Nylon, polyester and rubber are all polymers.'),sv(`<path d="M50 24l-24 18 14 12 10-8v36h60V46l10 8 14-12-24-18q-10 12-30 0z" fill="#bae6fd"/>`)]],
+ chungcat:[[T('Xăng cho xe máy','Petrol for motorbikes'),T('Phân đoạn xăng (C₅–C₁₀) dùng làm nhiên liệu cho động cơ.','The petrol fraction (C₅–C₁₀) fuels engines.'),sv(DROP('#fbbf24')+tx(80,68,'C₈H₁₈',11))],
+  [T('Dầu diesel và dầu hỏa','Diesel and kerosene'),T('Diesel chạy xe tải, máy bay dùng dầu hỏa (kerosene) tinh chế.','Diesel runs lorries; aircraft burn refined kerosene.'),sv(`<path d="M40 70h80l-6-24H52z" fill="#fdba74"/><circle cx="56" cy="76" r="6" fill="#1c2433"/><circle cx="104" cy="76" r="6" fill="#1c2433"/>`)],
+  [T('Nhựa đường','Road asphalt'),T('Phần nặng nhất còn lại (mazut, bitum) dùng đốt lò và rải đường.','The heaviest residue (fuel oil, bitumen) fuels furnaces and surfaces roads.'),sv(`<path d="M10 90L60 22h40l50 68z" fill="#475569"/><path d="M80 30v14M80 56v14" stroke="#fde047"/>`)]]
+});
 
 /* ---------- khung ứng dụng ---------- */
 let t0=Date.now(),cur=null,S={},paused=false,last=0,lastRead='';
