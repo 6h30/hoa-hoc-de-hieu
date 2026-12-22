@@ -961,7 +961,7 @@ const SEG={lab:['Thí nghiệm','Experiment'],real:['Thực tế','Real life'],q
 function setTab(t){document.querySelector('main').dataset.tab=t;[...$('seg').children].forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===t);b.textContent=SEG[b.dataset.tab][LANG==='vi'?0:1];});}
 $('seg').onclick=e=>{const t=e.target.dataset.tab;if(t){setTab(t);scrollTo(0,0);}};
 function setNavH(){document.documentElement.style.setProperty('--navh',$('nav').offsetHeight+'px');}
-window.addEventListener('resize',setNavH);
+window.addEventListener('resize',setNavH);if(window.ResizeObserver)new ResizeObserver(setNavH).observe($('nav'));
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();else if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click();});
 function applyStatic(){document.documentElement.lang=LANG;document.title=LANG==='vi'?'Hóa học dễ hiểu – THCS':'Chemistry Made Easy – Middle School';
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr(e.dataset.t);});setPause();setFull();
